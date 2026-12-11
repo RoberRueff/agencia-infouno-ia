@@ -42,8 +42,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/home.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -89,212 +90,101 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<header class="nav" data-screen-label="servicios">
+<header class="nav" data-screen-label="Servicios">
   <div class="wrap nav__row">
-    <a class="brand" href="index.html"><img src="assets/logo.png" alt="Infouno" width="32" height="32"><span>info<b>uno</b><span class="brand__ia">.ia</span></span></a>
-    <nav class="nav__links">
-      <a href="metodo-uno/public/metodo-uno-nivel1.html" style="color:var(--acc-2);display:inline-flex;align-items:center;gap:6px">
-        <span style="width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px 1px var(--acc);flex-shrink:0"></span>
-        Diagnóstico IA
-      </a>
-      <a href="metodo-dos/public/metodo-dos-nivel2.html" style="color:var(--acc-2);background:var(--acc-soft);border:1px solid var(--acc-line);border-radius:12px;padding:9px 16px;display:inline-flex;align-items:center;gap:6px">
-        <span style="width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px 1px var(--acc);flex-shrink:0"></span>
-        Diagnóstico IOI®
-      </a>
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="Infouno" width="32" height="32"><span>infouno<span class="brand__ia">.ia</span></span></a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="index.html#servicios">Servicios</a>
+      <a href="index.html#casos">Casos de éxito</a>
+      <a href="index.html#proceso">Cómo trabajamos</a>
+      <a href="contacto.html">Contacto</a>
     </nav>
     <div class="nav__cta">
-      <a class="btn btn--ghost" href="contacto.html">Hablemos</a>
-      <a class="btn btn--wa" data-wa="Hola Infouno 👋 Quiero un diagnóstico gratuito para mi negocio.">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.82 2.42a8.2 8.2 0 0 1 2.42 5.82c0 4.54-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.25 8.25-8.25Zm-4.5 4.3c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.62s1.13 3.04 1.29 3.25c.16.21 2.21 3.38 5.42 4.62.76.29 1.35.46 1.81.6.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/></svg>
-        WhatsApp
-      </a>
+      <a class="btn btn--wa btn--sm nav__wa" data-wa="Hola Infouno 👋 Quiero hacer una consulta." aria-label="WhatsApp 11 5939-7079">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.82 2.42a8.2 8.2 0 0 1 2.42 5.82c0 4.54-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.25 8.25-8.25Zm-4.5 4.3c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.62s1.13 3.04 1.29 3.25c.16.21 2.21 3.38 5.42 4.62.76.29 1.35.46 1.81.6.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/></svg>11 5939-7079</a>
+      <a class="btn btn--orange btn--sm" href="#" data-open-agenda>Agendar demo</a>
     </div>
-    <button class="nav__toggle" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <button class="nav__toggle" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
 
-<section class="phero">
-  <div class="hero__bg"><div class="gline"></div><div class="glow glow--acc" style="width:560px;height:560px;top:-240px;left:60%"></div></div>
+<main>
+<section class="cta3 chero">
+  <span class="ring ring--a" aria-hidden="true"></span>
+  <span class="ring ring--c" aria-hidden="true"></span>
   <div class="wrap">
-    <span class="eyebrow">Diseños con IA</span>
-    <h1 class="h-display">Una página web para tu negocio<br><span class="grad-text">que te traiga consultas, no solo que se vea linda.</span></h1>
-    <p class="lead">Sitio en WordPress, rápido, que administrás vos y pensado para que te escriban por WhatsApp.</p>
+    <span class="kick">Diseños con IA</span>
+    <h1>Una página web para tu negocio que te traiga consultas, no solo que se vea linda.</h1>
+    <p>Sitio en WordPress, rápido, que administrás vos y pensado para que te escriban por WhatsApp.</p>
   </div>
-</section><section class="section">
-  
-  <div class="wrap collapse" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:30px">
-    <div>
-      <span class="tag">Desarrollo Web</span>
-      <h2 class="h-2" style="margin:18px 0 14px">Sitios web que convierten visitas en clientes</h2>
-      <p class="lead" style="font-size:1.06rem;margin-bottom:22px">Webs rápidas, claras y profesionales, diseñadas para que el visitante sepa qué hacer y te escriba. WordPress es una de nuestras capacidades, no un límite.</p>
-      <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Diseño a medida de tu marca y tu rubro</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Optimizadas para celular y carga veloz</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Botones e integración directa con WhatsApp</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Listas para medir resultados desde el día uno</span></li></ul>
-    </div>
-    <div class="card reveal">
-      <div class="card__ico" style="width:58px;height:58px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3"/><path d="M16 9l4 3-4 3"/><path d="M14 5l-4 14"/></svg></div>
-      <div style="display:flex;flex-direction:column;gap:12px;margin-top:6px">
-        <div style="height:10px;border-radius:6px;background:var(--acc-soft);width:90%"></div>
-        <div style="height:10px;border-radius:6px;background:rgba(255,255,255,.05);width:70%"></div>
-        <div style="height:10px;border-radius:6px;background:rgba(255,255,255,.05);width:80%"></div>
-        <div style="height:40px;border-radius:11px;background:var(--acc-soft);border:1px solid var(--acc-line);width:58%;margin-top:8px"></div>
-      </div>
-    </div>
-  </div>
-  
-  <div class="wrap collapse" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:30px">
-    <div style="order:2">
-      <span class="tag">Ecommerce</span>
-      <h2 class="h-2" style="margin:18px 0 14px">Tu tienda online lista para vender</h2>
-      <p class="lead" style="font-size:1.06rem;margin-bottom:22px">Catálogo, medios de pago y envíos integrados. Una tienda prolija que genera confianza y facilita la compra.</p>
-      <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Carrito y checkout simples y seguros</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Integración con medios de pago argentinos</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Gestión de stock y pedidos sin dolores de cabeza</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Pensada para escalar a medida que crecés</span></li></ul>
-    </div>
-    <div class="card reveal" style="order:1">
-      <div class="card__ico" style="width:58px;height:58px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2.5l2.2 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg></div>
-      <div style="display:flex;flex-direction:column;gap:12px;margin-top:6px">
-        <div style="height:10px;border-radius:6px;background:var(--acc-soft);width:90%"></div>
-        <div style="height:10px;border-radius:6px;background:rgba(255,255,255,.05);width:70%"></div>
-        <div style="height:10px;border-radius:6px;background:rgba(255,255,255,.05);width:80%"></div>
-        <div style="height:40px;border-radius:11px;background:var(--acc-soft);border:1px solid var(--acc-line);width:58%;margin-top:8px"></div>
-      </div>
-    </div>
-  </div>
-  
-  <div class="wrap collapse" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:30px">
-    <div>
-      <span class="tag">SEO y Posicionamiento</span>
-      <h2 class="h-2" style="margin:18px 0 14px">Que te encuentren cuando te buscan</h2>
-      <p class="lead" style="font-size:1.06rem;margin-bottom:22px">Trabajamos para que aparezcas en Google frente a clientes que ya están buscando lo que ofrecés. Tráfico que se transforma en consultas.</p>
-      <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Investigación de palabras clave de tu rubro</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Optimización técnica y de contenido</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Google Maps y búsquedas locales</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Reportes claros de evolución</span></li></ul>
-    </div>
-    <div class="card reveal">
-      <div class="card__ico" style="width:58px;height:58px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
-      <div style="display:flex;flex-direction:column;gap:12px;margin-top:6px">
-        <div style="height:10px;border-radius:6px;background:var(--acc-soft);width:90%"></div>
-        <div style="height:10px;border-radius:6px;background:rgba(255,255,255,.05);width:70%"></div>
-        <div style="height:10px;border-radius:6px;background:rgba(255,255,255,.05);width:80%"></div>
-        <div style="height:40px;border-radius:11px;background:var(--acc-soft);border:1px solid var(--acc-line);width:58%;margin-top:8px"></div>
-      </div>
-    </div>
-  </div>
-  
-  <div class="wrap collapse" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:30px">
-    <div style="order:2">
-      <span class="tag">Automatización Comercial</span>
-      <h2 class="h-2" style="margin:18px 0 14px">Tu proceso de ventas trabajando solo</h2>
-      <p class="lead" style="font-size:1.06rem;margin-bottom:22px">Conectamos tu web, WhatsApp y herramientas para que ningún lead se pierda y el seguimiento ocurra sin que tengas que estar encima.</p>
-      <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Captura y seguimiento automático de leads</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Respuestas y recordatorios sin intervención manual</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Integración con planillas, CRM y agenda</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Menos tareas repetitivas, más foco en vender</span></li></ul>
-    </div>
-    <div class="card reveal" style="order:1">
-      <div class="card__ico" style="width:58px;height:58px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="4"/></svg></div>
-      <div style="display:flex;flex-direction:column;gap:12px;margin-top:6px">
-        <div style="height:10px;border-radius:6px;background:var(--acc-soft);width:90%"></div>
-        <div style="height:10px;border-radius:6px;background:rgba(255,255,255,.05);width:70%"></div>
-        <div style="height:10px;border-radius:6px;background:rgba(255,255,255,.05);width:80%"></div>
-        <div style="height:40px;border-radius:11px;background:var(--acc-soft);border:1px solid var(--acc-line);width:58%;margin-top:8px"></div>
-      </div>
-    </div>
-  </div>
-  
-  <div class="wrap collapse" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:30px">
-    <div>
-      <span class="tag">Inteligencia Artificial</span>
-      <h2 class="h-2" style="margin:18px 0 14px">IA que atiende, califica y vende</h2>
-      <p class="lead" style="font-size:1.06rem;margin-bottom:22px">Asistentes con IA de última generación que entienden a tus clientes y los acercan a la compra. <a href="soluciones-ia.html" style="color:var(--acc-2);font-weight:600">Ver soluciones IA →</a></p>
-      <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Atención automática 24/7 por WhatsApp y web</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Calificación de interesados en tiempo real</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Respuestas con el tono y la info de tu negocio</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Desarrollos a medida con Claude Code</span></li></ul>
-    </div>
-    <div class="card reveal">
-      <div class="card__ico" style="width:58px;height:58px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.6 3.6L17 8l-3.4 1.4L12 13l-1.6-3.6L7 8l3.4-1.4z"/><path d="M5 15l.9 2L8 18l-2.1.9L5 21l-.9-2.1L2 18l2.1-1z"/><path d="M19 14l.7 1.6L21 16l-1.3.6L19 18l-.7-1.4L17 16l1.3-.4z"/></svg></div>
-      <div style="display:flex;flex-direction:column;gap:12px;margin-top:6px">
-        <div style="height:10px;border-radius:6px;background:var(--acc-soft);width:90%"></div>
-        <div style="height:10px;border-radius:6px;background:rgba(255,255,255,.05);width:70%"></div>
-        <div style="height:10px;border-radius:6px;background:rgba(255,255,255,.05);width:80%"></div>
-        <div style="height:40px;border-radius:11px;background:var(--acc-soft);border:1px solid var(--acc-line);width:58%;margin-top:8px"></div>
-      </div>
+</section>
+
+<section class="lsec">
+  <div class="wrap">
+    <span class="kick">Servicios</span>
+    <h2>Todo lo que tu negocio necesita para vender online.</h2>
+    <p class="sub">Web, tienda, SEO, automatización e IA con un solo equipo.</p>
+    <div class="svcs">
+      <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3"/><path d="M16 9l4 3-4 3"/><path d="M14 5l-4 14"/></svg><span class="case__rub">Desarrollo Web</span><h3>Sitios web que convierten visitas en clientes</h3><p>Webs rápidas, claras y profesionales, diseñadas para que el visitante sepa qué hacer y te escriba. WordPress es una de nuestras capacidades, no un límite.</p><ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Diseño a medida de tu marca y tu rubro</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Optimizadas para celular y carga veloz</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Botones e integración directa con WhatsApp</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Listas para medir resultados desde el día uno</span></li></ul></div>
+      <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2.5l2.2 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg><span class="case__rub">Ecommerce</span><h3>Tu tienda online lista para vender</h3><p>Catálogo, medios de pago y envíos integrados. Una tienda prolija que genera confianza y facilita la compra.</p><ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Carrito y checkout simples y seguros</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Integración con medios de pago argentinos</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Gestión de stock y pedidos sin dolores de cabeza</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Pensada para escalar a medida que crecés</span></li></ul></div>
+      <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="case__rub">SEO y Posicionamiento</span><h3>Que te encuentren cuando te buscan</h3><p>Trabajamos para que aparezcas en Google frente a clientes que ya están buscando lo que ofrecés. Tráfico que se transforma en consultas.</p><ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Investigación de palabras clave de tu rubro</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Optimización técnica y de contenido</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Google Maps y búsquedas locales</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Reportes claros de evolución</span></li></ul></div>
+      <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="4"/></svg><span class="case__rub">Automatización Comercial</span><h3>Tu proceso de ventas trabajando solo</h3><p>Conectamos tu web, WhatsApp y herramientas para que ningún lead se pierda y el seguimiento ocurra sin que tengas que estar encima.</p><ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Captura y seguimiento automático de leads</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Respuestas y recordatorios sin intervención manual</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Integración con planillas, CRM y agenda</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Menos tareas repetitivas, más foco en vender</span></li></ul></div>
+      <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.6 3.6L17 8l-3.4 1.4L12 13l-1.6-3.6L7 8l3.4-1.4z"/><path d="M5 15l.9 2L8 18l-2.1.9L5 21l-.9-2.1L2 18l2.1-1z"/><path d="M19 14l.7 1.6L21 16l-1.3.6L19 18l-.7-1.4L17 16l1.3-.4z"/></svg><span class="case__rub">Inteligencia Artificial</span><h3>IA que atiende, califica y vende</h3><p>Asistentes con IA de última generación que entienden a tus clientes y los acercan a la compra. <a href="soluciones-ia.html" class="ilink">Ver soluciones IA →</a></p><ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Atención automática 24/7 por WhatsApp y web</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Calificación de interesados en tiempo real</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Respuestas con el tono y la info de tu negocio</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Desarrollos a medida con Claude Code</span></li></ul></div>
     </div>
   </div>
 </section>
 
 <!-- ===== FAQ (SEO · FAQPage) ===== -->
-<section class="section bg-soft">
+<section class="lsec">
   <div class="wrap">
-    <span class="eyebrow">Preguntas frecuentes</span>
-    <h2 class="h-1" style="margin:18px 0 30px">Desarrollo web con IA: lo que más nos preguntan</h2>
-    <div class="grid g-2">
-      <div class="card"><h3>¿Qué incluye el desarrollo web con IA?</h3><p>Diseñamos tu sitio a medida —rápido, claro y optimizado para celular— y le sumamos inteligencia artificial que atiende y califica a tus clientes. No es solo una web linda: es una herramienta pensada para convertir visitas en consultas.</p></div>
-      <div class="card"><h3>¿Trabajan con WordPress?</h3><p>Sí, WordPress es una de nuestras capacidades, no un límite. Elegimos la tecnología que mejor se adapte a tu negocio para que la web sea fácil de mantener y de escalar.</p></div>
-      <div class="card"><h3>¿La web incluye SEO?</h3><p>Sí. Construimos cada sitio sobre buenas prácticas de SEO —velocidad, estructura clara y contenido optimizado— para que Google te encuentre y aparezcas frente a quienes ya están buscando lo que ofrecés.</p></div>
-      <div class="card"><h3>¿Hacen tiendas online (ecommerce)?</h3><p>Sí. Armamos tu tienda con catálogo, medios de pago argentinos y gestión de stock y pedidos, lista para vender y para escalar a medida que crecés.</p></div>
-      <div class="card"><h3>¿Cuánto tarda tener mi sitio listo?</h3><p>Depende del alcance del proyecto, pero la mayoría de las webs quedan publicadas en pocas semanas. Arrancamos con un diagnóstico gratuito para definir prioridades y avanzar rápido.</p></div>
-      <div class="card"><h3>¿La web puede tener un chatbot con IA integrado?</h3><p>Sí. Integramos asistentes con IA de última generación que atienden por WhatsApp y web las 24 horas, califican interesados y los acercan a la compra.</p></div>
+    <span class="kick">Preguntas frecuentes</span>
+    <h2>Desarrollo web con IA: lo que más nos preguntan.</h2>
+    <div class="svcs">
+      <div class="svc"><h3>¿Qué incluye el desarrollo web con IA?</h3><p>Diseñamos tu sitio a medida —rápido, claro y optimizado para celular— y le sumamos inteligencia artificial que atiende y califica a tus clientes. No es solo una web linda: es una herramienta pensada para convertir visitas en consultas.</p></div>
+      <div class="svc"><h3>¿Trabajan con WordPress?</h3><p>Sí, WordPress es una de nuestras capacidades, no un límite. Elegimos la tecnología que mejor se adapte a tu negocio para que la web sea fácil de mantener y de escalar.</p></div>
+      <div class="svc"><h3>¿La web incluye SEO?</h3><p>Sí. Construimos cada sitio sobre buenas prácticas de SEO —velocidad, estructura clara y contenido optimizado— para que Google te encuentre y aparezcas frente a quienes ya están buscando lo que ofrecés.</p></div>
+      <div class="svc"><h3>¿Hacen tiendas online (ecommerce)?</h3><p>Sí. Armamos tu tienda con catálogo, medios de pago argentinos y gestión de stock y pedidos, lista para vender y para escalar a medida que crecés.</p></div>
+      <div class="svc"><h3>¿Cuánto tarda tener mi sitio listo?</h3><p>Depende del alcance del proyecto, pero la mayoría de las webs quedan publicadas en pocas semanas. Arrancamos con un diagnóstico gratuito para definir prioridades y avanzar rápido.</p></div>
+      <div class="svc"><h3>¿La web puede tener un chatbot con IA integrado?</h3><p>Sí. Integramos asistentes con IA de última generación que atienden por WhatsApp y web las 24 horas, califican interesados y los acercan a la compra.</p></div>
     </div>
-    <p class="lead" style="margin-top:26px">¿Querés ver el detalle de la IA conversacional? Conocé nuestras <a href="soluciones-ia.html" style="color:var(--acc-2);font-weight:600">soluciones de automatización con IA →</a></p>
+    <p class="sub">¿Querés ver el detalle de la IA conversacional? Conocé nuestras <a class="ilink" href="soluciones-ia.html">soluciones de automatización con IA →</a></p>
   </div>
 </section>
 
-<section class="section">
+<section class="cta3">
+  <span class="ring ring--a" aria-hidden="true"></span>
+  <span class="ring ring--b" aria-hidden="true"></span>
+  <span class="ring ring--c" aria-hidden="true"></span>
   <div class="wrap">
-    <div class="cta-band reveal">
-      <div class="deco"></div>
-      <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:18px">
-        <span class="eyebrow">Diagnóstico gratuito · sin compromiso</span>
-        <h2 class="h-1" style="max-width:740px">¿Listo para que tu negocio<br>trabaje incluso mientras dormís?</h2>
-        <p class="lead" style="max-width:560px">Contanos qué vendés y en 15 minutos por WhatsApp te decimos cómo la web, la automatización y la IA pueden ayudarte a vender más.</p>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:10px">
-          <a class="btn btn--wa btn--lg" data-wa="Hola Infouno 👋 Quiero mi diagnóstico gratuito.">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Z"/></svg>
-            Escribinos por WhatsApp
-          </a>
-          <a class="btn btn--ghost btn--lg" href="contacto.html">Otras formas de contacto</a>
-        </div>
-      </div>
+    <span class="kick">Diagnóstico gratuito · sin compromiso</span>
+    <h2>¿Listo para que tu negocio trabaje incluso mientras dormís?</h2>
+    <p>Contanos qué vendés y en 15 minutos te decimos cómo la web, la automatización y la IA pueden ayudarte a vender más.</p>
+    <div class="cta3__btns">
+      <a class="btn btn--orange" href="#" data-open-agenda>Agendar demo gratuita <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn--line" href="contacto.html">Otras formas de contacto <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
+</main>
 
-<footer class="footer">
+<footer class="foot">
   <div class="wrap">
-    <div class="footer__grid">
-      <div>
-        <div class="footer__brand"><img src="assets/logo.png" alt="Infouno" width="30" height="30" loading="lazy"><span>info<b>uno</b><span class="brand__ia">.ia</span></span></div>
-        <p style="max-width:320px">Consultora tecnológica argentina. Webs que convierten, procesos automatizados e inteligencia artificial aplicada a PyMEs.</p>
-        <div class="dotline" style="margin-top:22px"><i style="background:var(--green);color:var(--green)"></i><i style="background:var(--acc-2);color:var(--acc-2)"></i><i style="background:var(--yellow);color:var(--yellow)"></i><i style="background:var(--red);color:var(--red)"></i></div>
-      </div>
-      <div>
-        <h4>Servicios</h4>
-        <ul>
-          <li><a href="servicios.html">Desarrollo Web</a></li>
-          <li><a href="servicios.html">Ecommerce</a></li>
-          <li><a href="servicios.html">SEO</a></li>
-          <li><a href="servicios.html">Automatización</a></li>
-          <li><a href="calculadora-roi.html">Calculadora ROI</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>IA</h4>
-        <ul>
-          <li><a href="soluciones-ia.html">IA para WhatsApp</a></li>
-          <li><a href="soluciones-ia.html">IA para Ventas</a></li>
-          <li><a href="soluciones-ia.html">IA para Atención</a></li>
-          <li><a href="soluciones-ia.html">Procesos Internos</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Empresa</h4>
-        <ul>
-          <li><a href="nosotros.html">Nosotros</a></li>
-          <li><a href="casos.html">Casos de Éxito</a></li>
-          <li><a href="contacto.html">Contacto</a></li>
-          <li><a data-wa="Hola Infouno 👋">WhatsApp</a></li>
-        </ul>
-      </div>
+    <div>
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt="Infouno" width="26" height="26" loading="lazy"><span>infouno<span class="brand__ia">.ia</span></span></a>
+      <div>© <span data-year>2026</span> Infouno.ia, todos los derechos reservados.</div>
+      <div class="foot__wa">WhatsApp: <a data-wa="Hola Infouno 👋 Quiero hacer una consulta.">+54 9 11 5939-7079</a></div>
     </div>
-    <div class="footer__bottom">
-      <span>© <span data-year>2026</span> Infouno.ia · infouno.com.ar — Todos los derechos reservados. · <a href="privacidad.html" style="color:inherit;text-decoration:underline">Privacidad</a></span>
-      <span>Hecho en Argentina 🇦🇷 con tecnología de IA de última generación.</span>
-    </div>
+    <nav aria-label="Pie">
+      <a href="index.html#servicios">Servicios</a>
+      <a href="index.html#casos">Casos</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="calculadora-roi.html">Calculadora ROI</a>
+      <a href="privacidad.html">Política de privacidad</a>
+    </nav>
   </div>
 </footer>
 
-<a class="wa-float" data-wa="Hola Infouno 👋 Quiero más información.">
+<a class="wa-float" style="right:auto;left:22px" data-wa="Hola Infouno 👋 Quiero más información.">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.82 2.42a8.2 8.2 0 0 1 2.42 5.82c0 4.54-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.25 8.25-8.25Zm-4.5 4.3c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.62s1.13 3.04 1.29 3.25c.16.21 2.21 3.38 5.42 4.62.76.29 1.35.46 1.81.6.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/></svg>
   <span>Escribinos</span>
 </a>

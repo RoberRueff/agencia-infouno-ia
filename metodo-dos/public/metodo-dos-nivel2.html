@@ -42,33 +42,34 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="icon" href="../../assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* ── Tokens (espejo del sitio principal) ──────────────────────────────── */
     :root {
-      --bg:       #080B11;
-      --bg-2:     #0A0E16;
-      --panel:    #0E131D;
-      --panel-2:  #121829;
-      --panel-3:  #161D2E;
+      /* !important en acentos y fuente: el panel Tweaks de site.js los escribe en línea sobre <html> */
+      --bg:       #101c33;
+      --bg-2:     #0c162a;
+      --panel:    #132242;
+      --panel-2:  #17284a;
+      --panel-3:  #1c3057;
       --line:     rgba(255,255,255,.07);
       --line-2:   rgba(255,255,255,.12);
       --line-3:   rgba(255,255,255,.20);
       --ink:      #EEF2F8;
-      --text:     #A7B2C4;
-      --muted:    #6B7689;
-      --acc:      #3E9BE6;
-      --acc-2:    #62B4F2;
-      --acc-deep: #2A6FB5;
-      --acc-soft: rgba(62,155,230,.12);
-      --acc-line: rgba(62,155,230,.30);
-      --glow:     rgba(46,120,196,.40);
+      --text:     #b9c3d4;
+      --muted:    #8a96ab;
+      --acc:      #f26b1d !important;
+      --acc-2:    #ff8a3d !important;
+      --acc-deep: #e8590c !important;
+      --acc-soft: rgba(242,107,29,.12) !important;
+      --acc-line: rgba(242,107,29,.30) !important;
+      --glow:     rgba(242,107,29,.40) !important;
       --green:    #7AB317;
       --red:      #E4462B;
-      --grad:     linear-gradient(135deg,#62B4F2,#2A6FB5);
+      --grad:     linear-gradient(135deg,#ff8a3d,#e8590c) !important;
       --shadow:   0 24px 60px -20px rgba(0,0,0,.7);
-      --ff-head:  'Space Grotesk', system-ui, sans-serif;
-      --ff-body:  'Manrope', system-ui, sans-serif;
+      --ff-head:  'Inter', system-ui, sans-serif !important;
+      --ff-body:  'Inter', system-ui, sans-serif;
       --r-sm: 10px; --r-md: 14px; --r-lg: 20px;
       --maxw: 700px;
     }
@@ -93,14 +94,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
     .glow--a { width: 520px; height: 520px; top: -180px; left: 50%;
                transform: translateX(-20%);
-               background: radial-gradient(circle, rgba(46,120,196,.28), transparent 70%); }
+               background: radial-gradient(circle, rgba(242,107,29,.28), transparent 70%); }
     .glow--b { width: 340px; height: 340px; bottom: 60px; right: -100px;
                background: radial-gradient(circle, rgba(122,179,23,.14), transparent 70%); }
 
     /* ── Header ───────────────────────────────────────────────────────────── */
     .top-bar {
       position: sticky; top: 0; z-index: 60;
-      background: rgba(8,11,17,.82);
+      background: rgba(12,22,42,.92);
       backdrop-filter: blur(16px) saturate(1.4);
       border-bottom: 1px solid var(--line);
     }
@@ -142,6 +143,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .top-nav a:hover .arr { transform: translateX(3px); }
     .top-nav a:focus-visible { outline: 2px solid var(--acc-2); outline-offset: 2px; }
     @media (max-width: 700px) { .top-nav a { padding: 7px 10px; } }
+    /* celular: sin scroll horizontal (glows decorativos + header largo) */
+    html, body { overflow-x: clip; }
+    @media (max-width: 520px) { .prog-label, .tn-long { display: none; } }
     @media (prefers-reduced-motion: reduce) {
       .top-nav a, .top-nav a::before, .top-nav a .arr { transition: none; }
       .top-nav a:hover { transform: none; }
@@ -191,7 +195,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       letter-spacing: .06em; color: var(--acc-2);
       padding: 6px 13px;
       border: 1px solid var(--line-2); border-radius: 999px;
-      background: rgba(62,155,230,.06);
+      background: rgba(242,107,29,.06);
       margin-bottom: 20px;
     }
     .eyebrow::before {
@@ -310,7 +314,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .fg input.invalid, .fg textarea.invalid, .fg select.invalid { border-color: rgba(228,70,43,.5); }
     .fg textarea { resize: vertical; min-height: 72px; }
     .fg select { appearance: none; cursor: pointer; }
-    .fg select option { background: #121829; }
+    .fg select option { background: #17284a; }
 
     /* ── Radio tiles ──────────────────────────────────────────────────────── */
     .ri-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 4px; }
@@ -529,24 +533,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
          tokens: toda regla que los use pasa sola a tinta oscura sobre blanco. */
       :root {
         --bg: #fff;  --bg-2: #fff;  --panel: #fff;  --panel-2: #fff;  --panel-3: #fff;
-        --ink: #111; --text: #222;  --muted: #555;
-        --line: #ddd; --line-2: #ccc; --line-3: #ccc;
-        --acc: #111; --acc-2: #111; --acc-deep: #111;
-        --acc-soft: #f2f2f2; --acc-line: #ccc;
-        --grad: #111; --shadow: none;
+        --ink: #14213d; --text: #2b3445; --muted: #5b6475;
+        --line: #e3e7ee; --line-2: #d5dbe5; --line-3: #d5dbe5;
+        --acc: #f26b1d !important; --acc-2: #f26b1d !important; --acc-deep: #c9530f !important;
+        --acc-soft: #fff4ec !important; --acc-line: #f6c3a3 !important;
+        --grad: #f26b1d !important; --shadow: none;
       }
-      html, body { background: #fff; color: #222; }
+      html, body { background: #fff; color: #2b3445; font-size: 10.5pt; line-height: 1.5; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      h1, h2, h3, h4 { color: #14213d !important; break-after: avoid; }
+      p, li { orphans: 3; widows: 3; }
 
       /* Cromo de pantalla que no va al PDF. */
       .glow, .top-bar, .cta-row, .no-print, .pdf-actions { display: none !important; }
 
+      /* Membrete: banda navy con logo + marca a la izquierda, documento a la derecha. */
       .pdf-head {
-        display: block; margin-bottom: 22px;
-        border-bottom: 2px solid #111; padding-bottom: 12px;
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        margin-bottom: 18px; padding: 12px 16px; border-radius: 6px;
+        background: #101c33; border-bottom: 3px solid #f26b1d;
       }
-      .pdf-head .pdf-brand { font-size: 1.15rem; font-weight: 700; color: #111; }
-      .pdf-head .pdf-doc   { font-size: .95rem; font-weight: 600; margin-top: 6px; color: #111; }
-      .pdf-head .pdf-meta  { font-size: .8rem; color: #555; margin-top: 4px; }
+      .pdf-head .pdf-brand { display: flex; align-items: center; gap: 10px;
+        font-size: 1.15rem; font-weight: 700; color: #fff; letter-spacing: -.01em; }
+      .pdf-head .pdf-brand img { width: 30px; height: 30px; }
+      .pdf-head .pdf-brand b { color: #f26b1d; }
+      .pdf-head .pdf-right { text-align: right; }
+      .pdf-head .pdf-doc   { font-size: .9rem; font-weight: 600; color: #fff; }
+      .pdf-head .pdf-meta  { font-size: .75rem; color: #b9c3d4; margin-top: 2px; }
 
       .result-section { padding: 0 !important; }
       .wrap { max-width: 100% !important; padding: 0 !important; }
@@ -557,13 +570,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
       /* Las barras de puntaje son degradados: en papel, tinta sólida.
          print-color-adjust obliga al navegador a imprimir el relleno igual. */
-      .fase-track { background: #e5e5e5 !important; }
+      .fase-track { background: #eef1f5 !important; }
       .fase-fill  {
-        background: #111 !important;
-        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        background: #f26b1d !important;
       }
 
-      a { color: #111 !important; text-decoration: none !important; }
+      a { color: #14213d !important; text-decoration: none !important; }
     }
   </style>
 </head>
@@ -592,7 +604,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="prog-bar" id="pbar"></div>
     </div>
     <nav class="top-nav" aria-label="Diagnósticos">
-      <a href="../../metodo-uno/public/metodo-uno-nivel1.html">Método UNO® · Diagnóstico Nivel 1<span class="arr" aria-hidden="true">→</span></a>
+      <a href="../../metodo-uno/public/metodo-uno-nivel1.html">Método UNO®<span class="tn-long"> · Diagnóstico Nivel 1</span><span class="arr" aria-hidden="true">→</span></a>
     </nav>
     <div class="prog-label" id="plabel">Inicio</div>
   </div>
@@ -618,19 +630,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Al completar este diagnóstico vas a recibir:</h3>
       <ul>
         <li>
-          <div class="bcheck"><svg viewBox="0 0 12 12" fill="none" stroke="#3E9BE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>
+          <div class="bcheck"><svg viewBox="0 0 12 12" fill="none" stroke="#f26b1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>
           Tu puntaje IOI® (0–100) con veredicto personalizado para tu empresa
         </li>
         <li>
-          <div class="bcheck"><svg viewBox="0 0 12 12" fill="none" stroke="#3E9BE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>
+          <div class="bcheck"><svg viewBox="0 0 12 12" fill="none" stroke="#f26b1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>
           El costo anual estimado de la inacción en pesos argentinos
         </li>
         <li>
-          <div class="bcheck"><svg viewBox="0 0 12 12" fill="none" stroke="#3E9BE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>
+          <div class="bcheck"><svg viewBox="0 0 12 12" fill="none" stroke="#f26b1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>
           Los 3 puntos críticos que más te están frenando hoy
         </li>
         <li>
-          <div class="bcheck"><svg viewBox="0 0 12 12" fill="none" stroke="#3E9BE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>
+          <div class="bcheck"><svg viewBox="0 0 12 12" fill="none" stroke="#f26b1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>
           Un análisis narrativo de nuestra consultora de IA
         </li>
       </ul>
@@ -1303,9 +1315,9 @@ function renderResult(json, data) {
 
         // Portada: oculta en pantalla, visible solo en el PDF (ver @media print).
         '<div class="pdf-head">' +
-          '<div class="pdf-brand">infouno.ia</div>' +
-          '<div class="pdf-doc">Diagnóstico Método DOS® — Nivel 2 (IOI®)</div>' +
-          '<div class="pdf-meta" id="pdf-meta"></div>' +
+          '<div class="pdf-brand"><img src="../../assets/logo-transparente-512.png" alt="" width="30" height="30">infouno<b>.ia</b></div>' +
+          '<div class="pdf-right"><div class="pdf-doc">Diagnóstico Método DOS® — Nivel 2 (IOI®)</div>' +
+          '<div class="pdf-meta" id="pdf-meta"></div></div>' +
         '</div>' +
 
         '<!-- IOI® hero -->' +

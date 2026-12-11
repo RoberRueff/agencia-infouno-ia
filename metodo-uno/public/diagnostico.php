@@ -114,6 +114,13 @@ if ($resp === null || $resp === '') {
   exit;
 }
 
+infouno_mail_report($cfg,
+  'Diagnóstico Método UNO® — ' . ($d['empresa'] ?? ''),
+  "Diagnóstico Método UNO® — Nivel 1\n"
+  . 'Empresa: ' . ($d['empresa'] ?? '') . "\nContacto: " . ($d['contacto'] ?? '')
+  . "\nEmail: " . ($d['email'] ?? '') . "\nTeléfono: " . ($d['telefono'] ?? '')
+  . "\n\n" . $resp . "\n\n--- Respuestas del formulario ---\n" . $userContent);
+
 echo json_encode(['diagnostico' => $resp]);
 
 } catch (\Throwable $e) {

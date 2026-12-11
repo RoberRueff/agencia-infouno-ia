@@ -59,6 +59,20 @@ function infouno_notify_lead($cfg, $c, $degraded = false) {
 }
 
 /**
+ * Copia del informe de diagnóstico (Método UNO/DOS) a info@ como email HTML: el "PDF"
+ * lo genera el navegador (window.print), el server nunca lo tiene. $text llega sin escapar.
+ */
+function infouno_mail_report($cfg, $subject, $text) {
+  $to = ($cfg['report_email'] ?? 'info@infouno.com.ar') . ', ' . $cfg['notify_email'];
+  $subject = '=?UTF-8?B?' . base64_encode(s($subject, 190)) . '?=';
+  $html = '<html><body style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#111">'
+    . nl2br(htmlspecialchars($text, ENT_QUOTES, 'UTF-8')) . '</body></html>';
+  $headers = 'From: ' . $cfg['from_email'] . "\r\n" . 'MIME-Version: 1.0' . "\r\n"
+    . 'Content-Type: text/html; charset=utf-8';
+  return @mail($to, $subject, $html, $headers);
+}
+
+/**
  * Candado de "ya avisamos por esta sesión" para el camino degradado: sin DB no podemos
  * leer lead_notified, y el bot llama a save_lead en cada paso (nos llenaría la casilla).
  * Archivo por sesión fuera del webroot, igual que ratelimit.php. Modo 'x' = creación

@@ -56,6 +56,8 @@
 | `ai-kb/kb_infouno.md` | Base de conocimiento del bot "Uno" (se inyecta en el system prompt de `chat.php`). |
 | `db/schema.sql` | DDL de la tabla `wp_infouno_leads` (pegar en phpMyAdmin). |
 | `assets/styles.css` | Estilos (temas dark/light, acentos, tipografías). |
+| `assets/home.css` | Estilos del rediseño, **solo en home, contacto y nosotros** (navy + naranja, Inter). Redefine tokens `--acc*`, `--ff-*` con `!important` para ganarle al panel Tweaks. |
+| `assets/casos/` | Fotos de los casos de éxito de la home. |
 | `sin-publicar/uploads/blueprint_home_infouno.md` | Especificación funcional de la home (embudo). |
 | `sin-publicar/` | Material no publicado: export viejo, zip, documentos fuente y capturas. |
 | `ai/analysis.md` | **Análisis estado actual vs objetivo + roadmap (LEER PRIMERO).** |

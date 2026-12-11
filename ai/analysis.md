@@ -16,13 +16,13 @@ Los documentos `architecture.md`, `taxonomy.md`, `rules.md`, `guardrails.md` y `
 
 ```text
 agencia-infouno-ia/                 (raíz = solo lo que se publica/opera)
-├── index.html              Home: hero, dolores, calculadora, servicios, bot "Uno", confianza, CTA
+├── index.html              Home: header, hero, casos de éxito (fotos), servicios, cómo trabajamos (Método UNO), CTA, footer + bot "Uno"
 ├── soluciones-ia.html      Página de soluciones de IA
 ├── calculadora-roi.html    Landing de la calculadora de ROI (imán de tráfico SEO)
 ├── servicios.html          Servicios
 ├── casos.html              Casos de éxito
 ├── nosotros.html           Nosotros
-├── contacto.html           Formulario de contacto → WhatsApp + lead.php
+├── contacto.html           Contacto (rediseño navy + naranja): canales + formulario → WhatsApp + lead.php
 ├── privacidad.html         Política de privacidad (Ley 25.326)
 ├── chat.php                Proxy del bot "Uno" al LLM compatible con OpenAI (OpenAI/Gemini según api_base; function calling, fallback al guion)
 ├── lead.php                Receptor de leads (formulario + bot) → delega en db_lead.php
@@ -35,6 +35,8 @@ agencia-infouno-ia/                 (raíz = solo lo que se publica/opera)
 ├── assets/
 │   ├── site.js             TODA la lógica frontend: WhatsApp, calculadora, bot "Uno", agenda, leads, Tweaks
 │   ├── styles.css          Estilos (temas dark/light, acentos, tipografías)
+│   ├── home.css            Estilos del rediseño, home + contacto + nosotros (navy + naranja, Inter; pisa tokens de styles.css/Tweaks)
+│   ├── casos/              Fotos de los casos de la home (SIP, Tresxtresd, Ichinen Dojo)
 │   └── logo.png
 ├── ai-kb/
 │   └── kb_infouno.md       Base de conocimiento del bot "Uno" (system prompt de chat.php)
@@ -65,7 +67,7 @@ agencia-infouno-ia/                 (raíz = solo lo que se publica/opera)
 |---|---|---|
 | **WhatsApp helper** (`waLink`) | Construye links `wa.me` con mensaje codificado. Número en `window.INFOUNO`. | ✅ Implementado |
 | **Formulario contacto** | Captura nombre/empresa/interés/mensaje y abre WhatsApp con el resumen. | ✅ Implementado (solo `contacto.html`) |
-| **Calculadora ROI** | Sliders (horas WhatsApp/stock, costo/hora) → horas y ahorro/mes + ROI. CTA → WhatsApp. Costo auto fijo $90.000. | ✅ Implementado (solo `index.html`) |
+| **Calculadora ROI** | Sliders (horas WhatsApp/stock, costo/hora) → horas y ahorro/mes + ROI. CTA → WhatsApp. Costo auto fijo $90.000. | ✅ Implementado (solo `calculadora-roi.html`) |
 | **Bot "Uno"** | Modo **IA** (`chat.php` → OpenAI) o, como fallback, **guion scripteado**: rubro → nombre → diagnóstico → web → equipo (3 tramos) → WhatsApp → email (opcional) → cierre (agenda/WhatsApp). Persiste cada paso vía `lead.php`/`chat.php`. | ✅ Implementado (solo `index.html`) |
 | **Apertura proactiva del bot** | `setTimeout` a 5s; una vez por sesión vía `sessionStorage('botSeen')`. | ✅ Implementado (sin exit-intent) |
 | **Panel "Tweaks"** | Tema dark/light, color de acento, tipografía. Persiste en `localStorage`, integra `postMessage` con editor visual. | ✅ Implementado |

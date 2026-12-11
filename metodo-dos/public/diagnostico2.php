@@ -81,6 +81,13 @@ try {
   // 3) Narrativo con el LLM (redacta sobre números YA calculados; no puntúa).
   $narrativo = infouno_dos_llm($cfg, $result, $d);
 
+  infouno_mail_report($cfg,
+    'Diagnóstico Método DOS® — ' . ($d['empresa'] ?? ''),
+    "Diagnóstico Método DOS® — Nivel 2 (IOI®)\n"
+    . 'Empresa: ' . ($d['empresa'] ?? '') . "\nContacto: " . ($d['contacto'] ?? '')
+    . "\nEmail: " . ($d['email'] ?? '') . "\nTeléfono: " . ($d['telefono'] ?? '')
+    . "\n\n" . $resumen . "\n\n" . ($narrativo ?? '(sin narrativo: el LLM no respondió)'));
+
   // 4) Responder (el motor manda; el LLM solo enriquece).
   echo json_encode([
     'ioi_final'       => $result['ioi_final'],

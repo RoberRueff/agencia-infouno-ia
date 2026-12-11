@@ -20,6 +20,7 @@ return [
 
   // --- Notificación por email de cada lead nuevo ---
   'notify_email' => 'ventas@infouno.com.ar',     // a dónde llegan los avisos
+  'report_email' => 'info@infouno.com.ar',      // copia de los informes de diagnóstico (Método UNO/DOS)
   'from_email'   => 'no-reply@infouno.com.ar',   // remitente (mejor un buzón de tu dominio)
 
   // --- Motor de IA (LLM) — COMPARTIDO por el bot (chat.php), Método UNO y Método DOS ---
