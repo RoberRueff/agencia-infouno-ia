@@ -9,6 +9,8 @@
 // modo silencioso para que un problema de DB degrade con gracia y no tire un fatal.
 mysqli_report(MYSQLI_REPORT_OFF);
 
+require_once __DIR__ . '/ratelimit.php';   // infouno_gc_dir() para limpiar los candados por sesión
+
 if (!function_exists('s')) {
   function s($v, $max = 190) {
     $v = is_string($v) ? trim($v) : '';
@@ -82,6 +84,7 @@ function infouno_mail_report($cfg, $subject, $text) {
 function infouno_mail_once($session) {
   $dir = sys_get_temp_dir() . '/infouno_leadmail';
   if (!is_dir($dir)) @mkdir($dir, 0700, true);
+  infouno_gc_dir($dir);
   $file = $dir . '/' . md5($session) . '.txt';
   if (is_file($file)) return false;
   if ($fh = @fopen($file, 'x')) { fwrite($fh, '1'); fclose($fh); return true; }
@@ -89,12 +92,14 @@ function infouno_mail_once($session) {
 }
 
 /**
- * Guarda/actualiza un lead por session_id. Devuelve ['ok'=>bool,'vip'=>int,'scoring'=>int].
- * Si la DB no está disponible, el lead NO se pierde: sale por email (ver infouno_notify_lead).
+ * Parte PURA del guardado (sin DB, sin mail, sin red): sanitiza el input, valida teléfono y
+ * email, mapea a la taxonomía y calcula scoring/VIP y si el lead es "accionable".
+ * Devuelve el contexto con el que trabaja el resto, o null si falta session_id.
+ * Se testea en tests/LeadTest.php.
  */
-function infouno_save_lead($cfg, $in) {
+function infouno_lead_prepare($in) {
   $session = s($in['session_id'] ?? '', 64);
-  if ($session === '') return ['ok' => false, 'error' => 'session'];
+  if ($session === '') return null;
 
   $source  = s($in['source']  ?? 'bot', 20);
   $name    = s($in['name']    ?? '', 120);
@@ -124,12 +129,16 @@ function infouno_save_lead($cfg, $in) {
   }
   if ($email !== '' && !$emailValid) $email = '';
 
-  // Mapeo a la taxonomía
+  // Mapeo a la taxonomía. Ojo con las negaciones: "no tengo web" contiene "tengo".
   $infra = null;
-  if ($webTxt !== '') $infra = (strpos($webTxt, 'tengo') !== false || strpos($webTxt, 'rehacer') !== false) ? 'has_web' : 'no_web';
+  if ($webTxt !== '') {
+    if (preg_match('/\b(no tengo|no tiene|sin web|arranco)\b/u', $webTxt)) $infra = 'no_web';
+    else $infra = (strpos($webTxt, 'tengo') !== false || strpos($webTxt, 'rehacer') !== false) ? 'has_web' : 'no_web';
+  }
   $size = null;
   if ($eqTxt !== '') {
     if (strpos($eqTxt, 'grande') !== false || strpos($eqTxt, '+5') !== false) $size = 'team_large';
+    elseif (preg_match('/\b(solo|sola|sin equipo|no tengo equipo)\b/u', $eqTxt)) $size = 'solo';
     elseif (strpos($eqTxt, 'chico') !== false || strpos($eqTxt, 'equipo') !== false) $size = 'team_small';
     else $size = 'solo';
   }
@@ -144,41 +153,49 @@ function infouno_save_lead($cfg, $in) {
 
   // ¿El lead tiene sustancia como para avisar? Contacto válido + identidad (nombre o rubro),
   // así el bot no notifica en pasos parciales. El form siempre avisa (coordina por WhatsApp).
-  // Se calcula ANTES de la conexión: el camino degradado también lo necesita.
-  $hasIdentity = ($name !== '' || $rubro !== '');
-  $actionable  = ($source === 'form') || (($phoneValid || $emailValid) && $hasIdentity);
+  $actionable = ($source === 'form') || (($phoneValid || $emailValid) && ($name !== '' || $rubro !== ''));
 
-  // Datos del aviso, armados una sola vez para los dos caminos (DB OK y DB caída).
-  $ctx = [
+  return [
     'session' => $session, 'name'  => $name,  'rubro'  => $rubro,  'company' => $company,
     'phone'   => $phone,   'email' => $email, 'webTxt' => $webTxt, 'eqTxt'   => $eqTxt,
     'score'   => $score,   'vip'   => $vip,   'source' => $source, 'page'    => $page,
     'utm_s'   => $utm_s,   'utm_m' => $utm_m, 'utm_c'  => $utm_c,  'message' => $message,
+    'infra'   => $infra,   'size'  => $size,  'phoneValid' => $phoneValid, 'actionable' => $actionable,
   ];
+}
+
+/**
+ * Camino degradado: el lead NO quedó guardado (o no se intentó guardar), así que si es
+ * accionable sale por email, una sola vez por sesión. Devuelve la respuesta de error de la API.
+ */
+function infouno_degraded($cfg, $ctx, $error = 'db') {
+  $mailed = ($ctx['actionable'] && infouno_mail_once($ctx['session'])) ? infouno_notify_lead($cfg, $ctx, true) : false;
+  return ['ok' => false, 'error' => $error, 'mailed' => (bool) $mailed];
+}
+
+/**
+ * Guarda/actualiza un lead por session_id. Devuelve ['ok'=>bool,'vip'=>int,'scoring'=>int].
+ * Si la DB no está disponible, el lead NO se pierde: sale por email (ver infouno_degraded).
+ * $mailOnly = true: ni se intenta la DB (lo usa lead.php cuando se agotó el tope diario).
+ */
+function infouno_save_lead($cfg, $in, $mailOnly = false) {
+  $ctx = infouno_lead_prepare($in);
+  if ($ctx === null) return ['ok' => false, 'error' => 'session'];
+  if ($mailOnly) return infouno_degraded($cfg, $ctx, 'rate');
+
+  $session = $ctx['session']; $name = $ctx['name']; $rubro = $ctx['rubro']; $company = $ctx['company'];
+  $message = $ctx['message']; $phone = $ctx['phone']; $email = $ctx['email']; $source = $ctx['source'];
+  $page = $ctx['page']; $utm_s = $ctx['utm_s']; $utm_m = $ctx['utm_m']; $utm_c = $ctx['utm_c'];
+  $infra = $ctx['infra']; $size = $ctx['size']; $score = $ctx['score']; $vip = $ctx['vip'];
+  $phoneValid = $ctx['phoneValid']; $actionable = $ctx['actionable'];
 
   // Conexión
   $db = @new mysqli($cfg['db_host'], $cfg['db_user'], $cfg['db_pass'], $cfg['db_name']);
   if ($db->connect_errno) {
     @error_log('infouno DB connect: (' . $db->connect_errno . ') ' . $db->connect_error);
-    // Sin DB el lead se perdería entero (no llegaba ni el mail). Lo mandamos por email.
-    $mailed = ($actionable && infouno_mail_once($session)) ? infouno_notify_lead($cfg, $ctx, true) : false;
-    return ['ok' => false, 'error' => 'db', 'mailed' => (bool) $mailed];
+    return infouno_degraded($cfg, $ctx);
   }
   $db->set_charset('utf8mb4');
-
-  // ¿Ya existe? (para no notificar dos veces: email y WhatsApp por separado)
-  $notified = 0; $vipNotified = 0;
-  $q = $db->prepare('SELECT lead_notified, lead_vip_notified FROM wp_infouno_leads WHERE session_id = ? LIMIT 1');
-  if (!$q) {
-    @error_log('infouno DB select prepare: ' . $db->error);
-    $db->close();
-    $mailed = ($actionable && infouno_mail_once($session)) ? infouno_notify_lead($cfg, $ctx, true) : false;
-    return ['ok' => false, 'error' => 'db', 'mailed' => (bool) $mailed];
-  }
-  $q->bind_param('s', $session);
-  $q->execute();
-  if ($r = $q->get_result()->fetch_assoc()) { $notified = (int) $r['lead_notified']; $vipNotified = (int) $r['lead_vip_notified']; }
-  $q->close();
 
   // Upsert por session_id (R4)
   $vName = nn($name); $vRubro = nn($rubro); $vCompany = nn($company); $vMessage = nn($message);
@@ -211,8 +228,7 @@ function infouno_save_lead($cfg, $in) {
   if (!$stmt) {
     @error_log('infouno DB insert prepare: ' . $db->error);
     $db->close();
-    $mailed = ($actionable && infouno_mail_once($session)) ? infouno_notify_lead($cfg, $ctx, true) : false;
-    return ['ok' => false, 'error' => 'db', 'mailed' => (bool) $mailed];
+    return infouno_degraded($cfg, $ctx);
   }
   $stmt->bind_param(
     'ssssssssssssssii',
@@ -226,24 +242,32 @@ function infouno_save_lead($cfg, $in) {
   // El INSERT falló pese a haber conectado: el lead tampoco quedó guardado → email degradado.
   if (!$ok) {
     $db->close();
-    $mailed = ($actionable && infouno_mail_once($session)) ? infouno_notify_lead($cfg, $ctx, true) : false;
-    return ['ok' => false, 'error' => 'db', 'mailed' => (bool) $mailed];
+    return infouno_degraded($cfg, $ctx);
   }
 
-  // Notificación por email (una sola vez; el candado acá es lead_notified, que sí podemos leer).
-  if ($actionable && !$notified) {
-    infouno_notify_lead($cfg, $ctx, false);
+  // "Reclamar" un aviso: el UPDATE condicional es atómico, así que de dos requests en
+  // paralelo solo uno ve affected_rows = 1 y avisa. Si el envío falla, se libera la marca
+  // ($release) para que el próximo paso del bot lo reintente.
+  $flip = function ($col, $from, $to) use ($db, $session) {
+    $u = $db->prepare("UPDATE wp_infouno_leads SET $col = $to WHERE session_id = ? AND COALESCE($col, 0) = $from");
+    if (!$u) return false;
+    $u->bind_param('s', $session);
+    $u->execute();
+    $won = $u->affected_rows === 1;
+    $u->close();
+    return $won;
+  };
+  $claim   = function ($col) use ($flip) { return $flip($col, 0, 1); };
+  $release = function ($col) use ($flip) { $flip($col, 1, 0); };
 
-    if ($u = $db->prepare('UPDATE wp_infouno_leads SET lead_notified = 1 WHERE session_id = ?')) {
-      $u->bind_param('s', $session);
-      $u->execute();
-      $u->close();
-    }
+  // Notificación por email (una sola vez por lead).
+  if ($actionable && $claim('lead_notified')) {
+    if (!infouno_notify_lead($cfg, $ctx, false)) $release('lead_notified');
   }
 
   // Alerta de lead VIP por WhatsApp (vía Make). Best-effort, NO bloqueante: nunca
   // demora ni rompe el guardado. Solo VIP + accionable, una sola vez por lead.
-  if ($vip && $actionable && !$vipNotified && !empty($cfg['make_webhook_url'])) {
+  if ($vip && $actionable && !empty($cfg['make_webhook_url']) && $claim('lead_vip_notified')) {
     $waLink = $phoneValid ? ('https://wa.me/' . $phone) : '';
     $payload = json_encode([
       'token'      => $cfg['make_token'] ?? '',
@@ -272,14 +296,11 @@ function infouno_save_lead($cfg, $in) {
     ]);
     $resp = @curl_exec($ch);
     $cerr = curl_error($ch);
+    $hcode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
-    if ($resp === false) @error_log('infouno: webhook Make fallo — ' . $cerr);
-
-    // Marca best-effort (al intentar): evita re-disparar en cada paso del bot.
-    if ($uv = $db->prepare('UPDATE wp_infouno_leads SET lead_vip_notified = 1 WHERE session_id = ?')) {
-      $uv->bind_param('s', $session);
-      $uv->execute();
-      $uv->close();
+    if ($resp === false || $hcode >= 400) {
+      @error_log('infouno: webhook Make fallo — ' . ($cerr !== '' ? $cerr : 'HTTP ' . $hcode));
+      $release('lead_vip_notified');
     }
   }
 
