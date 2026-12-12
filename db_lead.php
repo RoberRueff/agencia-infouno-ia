@@ -151,9 +151,12 @@ function infouno_lead_prepare($in) {
   if ($phoneValid)                $score += 20;
   $vip = ($infra === 'has_web' && $size === 'team_large') ? 1 : 0;
 
-  // ¿El lead tiene sustancia como para avisar? Contacto válido + identidad (nombre o rubro),
-  // así el bot no notifica en pasos parciales. El form siempre avisa (coordina por WhatsApp).
-  $actionable = ($source === 'form') || (($phoneValid || $emailValid) && ($name !== '' || $rubro !== ''));
+  // ¿El lead tiene sustancia como para avisar? Bot: contacto válido + identidad (nombre o rubro),
+  // así no notifica en pasos parciales. Formulario: no trae teléfono ni email (coordina por
+  // WhatsApp), pero sí exige nombre: un POST vacío no genera aviso.
+  $actionable = ($source === 'form')
+    ? ($name !== '')
+    : (($phoneValid || $emailValid) && ($name !== '' || $rubro !== ''));
 
   return [
     'session' => $session, 'name'  => $name,  'rubro'  => $rubro,  'company' => $company,
@@ -165,11 +168,27 @@ function infouno_lead_prepare($in) {
 }
 
 /**
+ * Tope de emails de aviso (anti email-bombing): un atacante puede mandar leads "válidos" con
+ * session_id nuevos y disparar un mail por cada uno. Por IP 10/min y 40/h; global por día
+ * 'notify_daily_global' (config.php, default 300). Pasado el tope el lead SE GUARDA igual en la
+ * base; solo se omite el email (queda en el log).
+ */
+function infouno_notify_budget($cfg) {
+  $r = infouno_rate_check($cfg, [
+    'bucket' => 'notify', 'per_min' => 10, 'per_hour' => 40,
+    'per_day_global' => (int) ($cfg['notify_daily_global'] ?? 300),
+  ]);
+  if (!$r['ok']) @error_log('infouno: aviso de lead omitido por tope (' . $r['reason'] . ')');
+  return $r['ok'];
+}
+
+/**
  * Camino degradado: el lead NO quedó guardado (o no se intentó guardar), así que si es
  * accionable sale por email, una sola vez por sesión. Devuelve la respuesta de error de la API.
  */
 function infouno_degraded($cfg, $ctx, $error = 'db') {
-  $mailed = ($ctx['actionable'] && infouno_mail_once($ctx['session'])) ? infouno_notify_lead($cfg, $ctx, true) : false;
+  $mailed = ($ctx['actionable'] && infouno_mail_once($ctx['session']) && infouno_notify_budget($cfg))
+    ? infouno_notify_lead($cfg, $ctx, true) : false;
   return ['ok' => false, 'error' => $error, 'mailed' => (bool) $mailed];
 }
 
@@ -262,7 +281,8 @@ function infouno_save_lead($cfg, $in, $mailOnly = false) {
 
   // Notificación por email (una sola vez por lead).
   if ($actionable && $claim('lead_notified')) {
-    if (!infouno_notify_lead($cfg, $ctx, false)) $release('lead_notified');
+    // Pasado el tope no se libera la marca: el lead ya está en la base y no se reintenta el aviso.
+    if (infouno_notify_budget($cfg) && !infouno_notify_lead($cfg, $ctx, false)) $release('lead_notified');
   }
 
   // Alerta de lead VIP por WhatsApp (vía Make). Best-effort, NO bloqueante: nunca

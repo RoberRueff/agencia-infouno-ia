@@ -140,3 +140,12 @@ No había HSTS/CSP/X-Frame-Options/X-Content-Type-Options/Referrer-Policy.
 - **Verificado en navegador (local):** sin decisión solo sale `fonts.googleapis.com`; con "Rechazar" no se carga ningún script ni request de Google; con "Aceptar" se cargan GTM, gtag y Ads.
 - **Costo:** quien rechaza o no responde ya no cuenta en GA4 ni en las conversiones de Ads.
 - **Hallazgo abierto:** con "Aceptar", el sitio envía el `page_view` a **dos propiedades de GA4** (`G-54V1PR8K7V`, de `site.js`, y `G-LVYB13N4RQ`, que sale del contenedor GTM). Hay que decidir cuál es la oficial y quitar la otra (en GTM o en `INFOUNO.ga4`).
+
+## Actualización 2026-12-12 (3) — Email-bombing por leads falsos
+
+- **Problema:** `lead.php` aceptaba el `source` que mandara el cliente y el formulario avisaba siempre; con `session_id` nuevos cada request disparaba un email (hasta 30/min por IP y 5000/día).
+- **`source` fijado en el servidor:** `lead.php` solo admite `form` o `bot`; cualquier otro valor se pisa a `bot` (ya no se puede falsear `bot-ia`, `metodo-dos`, etc. en la base).
+- **Formulario:** no trae teléfono ni email (coordina por WhatsApp), así que no se exige contacto; sí se exige **nombre** para avisar. Un POST vacío no genera email.
+- **Tope de avisos (`infouno_notify_budget`):** 10/min y 40/h por IP, y un tope global diario `notify_daily_global` (default 300, configurable en `config.php`). Pasado el tope **el lead se guarda igual** en la base y solo se omite el email (queda una línea en el log del server). Aplica también al camino sin base de datos.
+- **Costo:** durante un ataque, un lead legítimo puede quedar sin email (sigue en `wp_infouno_leads`). Revisar el log por `aviso de lead omitido por tope`.
+- Tests: `tests/LeadTest.php` (formulario con nombre avisa; vacío o solo mensaje, no).

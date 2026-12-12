@@ -68,7 +68,9 @@ check('bot solo con nombre: no avisa', false, lead(['name' => 'Ana'])['actionabl
 check('bot con teléfono pero sin nombre/rubro: no avisa', false, lead(['whatsapp' => '1159397079'])['actionable']);
 check('bot con nombre + teléfono: avisa', true, lead(['name' => 'Ana', 'whatsapp' => '1159397079'])['actionable']);
 check('bot con rubro + email: avisa', true, lead(['rubro' => 'gimnasio', 'email' => 'ana@empresa.com'])['actionable']);
-check('formulario siempre avisa', true, lead(['source' => 'form'])['actionable']);
+check('formulario con nombre avisa (sin teléfono ni email)', true, lead(['source' => 'form', 'name' => 'Ana'])['actionable']);
+check('formulario vacío NO avisa', false, lead(['source' => 'form'])['actionable']);
+check('formulario con solo mensaje NO avisa', false, lead(['source' => 'form', 'mensaje' => 'hola'])['actionable']);
 
 // Límites de largo
 check('nombre recortado a 120', 120, mb_strlen(lead(['name' => str_repeat('a', 500)])['name']));

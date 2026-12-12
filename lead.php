@@ -22,6 +22,10 @@ if ($in === null) {
   exit;
 }
 
+// 'source' lo manda el cliente: solo se aceptan los dos orígenes públicos reales (formulario y
+// bot scripteado). Cualquier otro valor ('bot-ia', 'metodo-dos'…) se pisa para no falsear la base.
+$in['source'] = (($in['source'] ?? '') === 'form') ? 'form' : 'bot';
+
 // Honeypot (M2): si el campo trampa viene completo, es un bot. Devolvemos OK falso
 // (no revelamos la trampa) y NO guardamos ni notificamos.
 if (!empty($in['hp'])) { echo json_encode(['ok' => true]); exit; }
