@@ -5,7 +5,10 @@
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "geolocation=()"
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
-  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-src https://cal.com https://*.cal.com https://calendly.com https://*.calendly.com; base-uri 'self'; form-action 'self'"
+  # CSP en modo Report-Only: no bloquea, pero cada violación llega a csp-report.php (log del server).
+  # Los scripts propios ya no son inline (assets/gtag-init.js, metodo-*/public/*.js). Después de unos días
+  # sin reportes propios: cambiar Content-Security-Policy-Report-Only por Content-Security-Policy.
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.google.com https://www.googleadservices.com https://stats.g.doubleclick.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-src https://www.googletagmanager.com https://td.doubleclick.net https://cal.com https://*.cal.com https://calendly.com https://*.calendly.com; object-src 'none'; base-uri 'self'; form-action 'self'; report-uri /csp-report.php"
 </IfModule>
 
 Options -Indexes
@@ -13,7 +16,7 @@ Options -Indexes
 # Bloquear acceso directo a config, includes de backend y archivos internos (defense-in-depth).
 # robots.txt NO protege nada: solo pide cortesía. Esto sí corta el acceso.
 # Los includes (db_lead.php, ratelimit.php) y ai-kb/ los leen los .php por filesystem, no por HTTP.
-<FilesMatch "^(config\.php|config\.sample\.php|db_lead\.php|ratelimit\.php)$">
+<FilesMatch "^(config\.php|config\.sample\.php|db_lead\.php|ratelimit\.php|llm\.php)$">
   Require all denied
 </FilesMatch>
 <FilesMatch "\.(md|sql|bak[^/]*|log|ini|sh)$">
@@ -24,8 +27,16 @@ Options -Indexes
   # www -> apex (una sola URL por página; evita contenido duplicado)
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+  # URLs limpias de los diagnósticos: /metodo-uno/ y /metodo-dos/ sirven el HTML de public/,
+  # y la URL larga vieja redirige (301) a la limpia. THE_REQUEST evita el bucle con el rewrite interno.
+  RewriteCond %{THE_REQUEST} \s/metodo-uno/public/metodo-uno-nivel1\.html[\s?]
+  RewriteRule ^ /metodo-uno/ [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/metodo-dos/public/metodo-dos-nivel2\.html[\s?]
+  RewriteRule ^ /metodo-dos/ [R=301,L]
+  RewriteRule ^metodo-uno/?$ metodo-uno/public/metodo-uno-nivel1.html [L]
+  RewriteRule ^metodo-dos/?$ metodo-dos/public/metodo-dos-nivel2.html [L]
   # Directorios internos: nunca servidos por HTTP
-  RewriteRule ^(ai-kb|ai|db|docs|seo|sin-publicar|\.superpowers)(/|$) - [F,L]
+  RewriteRule ^(ai-kb|ai|db|docs|seo|sin-publicar|partials|scripts|tests|\.superpowers)(/|$) - [F,L]
 </IfModule>
 
 # Caché del navegador. site.js/styles.css no llevan hash en el nombre: 1 día para que un deploy
