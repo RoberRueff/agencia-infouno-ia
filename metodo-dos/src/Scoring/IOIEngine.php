@@ -66,6 +66,32 @@ final class IOIEngine
         );
     }
 
+    /**
+     * Arma el input de diagnose() a partir de las RESPUESTAS del wizard (id → opción elegida).
+     * El puntaje sale de ScoringConfig::QUESTIONS, no del cliente. Devuelve null si falta una
+     * pregunta o una opción no existe (input forjado o wizard desactualizado).
+     */
+    public static function fromAnswers(array $answers, $hoursPerWeek): ?array
+    {
+        $max = (float) ScoringConfig::QUESTION_MAX;
+        $phases = ['A' => [], 'B' => [], 'C' => [], 'D' => []];
+        $critical = [];
+        foreach (ScoringConfig::QUESTIONS as $id => $q) {
+            $v = $answers[$id] ?? null;
+            if (!is_numeric($v) || !in_array((int) $v, $q['allowed'], true) || (float) (int) $v !== (float) $v) {
+                return null;
+            }
+            $pts = (float) $v;
+            $phases[$q['phase']][] = ['points' => $pts, 'max' => $max];
+            if ($q['critical']) {
+                // Estado actual = máx - oportunidad: peor estado => menor ratio => más crítico.
+                $critical[] = ['label' => $q['label'], 'score' => $max - $pts, 'max' => $max];
+            }
+        }
+        $hours = is_numeric($hoursPerWeek) ? max(0.0, min(168.0, (float) $hoursPerWeek)) : 0.0;
+        return ['phases' => $phases, 'hours_per_week' => $hours, 'critical_items' => $critical];
+    }
+
     /** Orquesta el diagnóstico completo. Determinístico: no llama al LLM. */
     public static function diagnose(array $input): array
     {
