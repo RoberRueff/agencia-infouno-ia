@@ -1,28 +1,8 @@
 <!DOCTYPE html>
 <html lang="es-AR">
 <head>
-<!-- Consent Mode v2: debe ir ANTES de cualquier tag de Google. Todo denegado hasta que el usuario acepte (site.js). -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied', wait_for_update:500});
-</script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PWQFQZWJ');</script>
-<!-- End Google Tag Manager -->
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18453126520"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'AW-18453126520');
-</script>
+<!-- Google: consentimiento por defecto; GTM/Ads solo se cargan tras aceptar el banner (assets/gtag-init.js + site.js) -->
+<script src="/assets/gtag-init.js?v=20261212"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Diseño y desarrollo web con IA para PyMEs — Infouno</title>
@@ -43,8 +23,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/styles.css">
-<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/styles.css?v=20261212">
+<link rel="stylesheet" href="assets/home.css?v=20261212">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -85,11 +65,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </script>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PWQFQZWJ"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 
+<!-- @header label="Servicios" -->
 <header class="nav" data-screen-label="Servicios">
   <div class="wrap nav__row">
     <a class="brand" href="index.html"><img src="assets/logo.png" alt="Infouno" width="32" height="32"><span>infouno<span class="brand__ia">.ia</span></span></a>
@@ -107,6 +84,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button class="nav__toggle" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
+<!-- @/header -->
 
 <main>
 <section class="cta3 chero">
@@ -115,7 +93,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <span class="kick">Diseños con IA</span>
     <h1>Una página web para tu negocio que te traiga consultas, no solo que se vea linda.</h1>
-    <p>Sitio en WordPress, rápido, que administrás vos y pensado para que te escriban por WhatsApp.</p>
+    <p>Sitio rápido, fácil de administrar y pensado para que te escriban por WhatsApp.</p>
   </div>
 </section>
 
@@ -167,6 +145,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 </main>
 
+<!-- @footer -->
 <footer class="foot">
   <div class="wrap">
     <div>
@@ -177,18 +156,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <nav aria-label="Pie">
       <a href="index.html#servicios">Servicios</a>
       <a href="index.html#casos">Casos</a>
+      <a href="nosotros.html">Nosotros</a>
       <a href="contacto.html">Contacto</a>
       <a href="calculadora-roi.html">Calculadora ROI</a>
       <a href="privacidad.html">Política de privacidad</a>
     </nav>
   </div>
 </footer>
+<!-- @/footer -->
 
 <a class="wa-float" style="right:auto;left:22px" data-wa="Hola Infouno 👋 Quiero más información.">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.82 2.42a8.2 8.2 0 0 1 2.42 5.82c0 4.54-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.25 8.25-8.25Zm-4.5 4.3c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.62s1.13 3.04 1.29 3.25c.16.21 2.21 3.38 5.42 4.62.76.29 1.35.46 1.81.6.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/></svg>
   <span>Escribinos</span>
 </a>
 
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=20261212" defer></script>
 </body>
 </html>

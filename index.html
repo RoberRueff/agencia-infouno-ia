@@ -2,36 +2,13 @@
 <html lang="es-AR">
 
 <head>
-  <!-- Consent Mode v2: debe ir ANTES de cualquier tag de Google. Todo denegado hasta que el usuario acepte (site.js). -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
-  </script>
-  <!-- Google Tag Manager -->
-  <script>(function (w, d, s, l, i) {
-      w[l] = w[l] || []; w[l].push({
-        'gtm.start':
-          new Date().getTime(), event: 'gtm.js'
-      }); var f = d.getElementsByTagName(s)[0],
-        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-PWQFQZWJ');</script>
-  <!-- End Google Tag Manager -->
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18453126520"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'AW-18453126520');
-</script>
+  <!-- Google: consentimiento por defecto; GTM/Ads solo se cargan tras aceptar el banner (assets/gtag-init.js + site.js) -->
+<script src="/assets/gtag-init.js?v=20261212"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Infouno — Webs con IA y automatización para PyMEs Argentina</title>
   <meta name="description"
-    content="Combinamos la estabilidad de WordPress con el poder de la IA. Creamos webs dinámicas y automatizamos tareas repetitivas para que tu PyME reduzca costos y multiplique ventas en Argentina.">
+    content="Webs rápidas con IA y automatización de tareas repetitivas para que tu PyME reduzca costos y multiplique ventas en Argentina.">
   <link rel="canonical" href="https://infouno.com.ar/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
@@ -51,8 +28,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/styles.css">
-  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/styles.css?v=20261212">
+  <link rel="stylesheet" href="assets/home.css?v=20261212">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,10 +64,6 @@
 </head>
 
 <body>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PWQFQZWJ" height="0" width="0"
-      style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
   <!-- ===== HEADER ===== -->
   <header class="nav" data-screen-label="Inicio">
     <div class="wrap nav__row">
@@ -251,7 +224,7 @@
         <li><span class="st__n">04</span><h3>04. Construir</h3><p>Desarrollo y entrenamiento de IA</p></li>
         <li><span class="st__n">05</span><h3>05. Potenciar</h3><p>Lanzamiento y optimización continua</p></li>
       </ol>
-      <p class="diag-line">¿Querés arrancar ya? <a class="link-o" href="metodo-uno/public/metodo-uno-nivel1.html">Hacé el diagnóstico gratuito <span class="arr" aria-hidden="true">→</span></a></p>
+      <p class="diag-line">¿Querés arrancar ya? <a class="link-o" href="metodo-uno/">Hacé el diagnóstico gratuito <span class="arr" aria-hidden="true">→</span></a></p>
       <p class="diag-line">¿Cuánto ahorra tu PyME automatizando? <a class="link-o" href="calculadora-roi.html">Usá la Calculadora ROI <span class="arr" aria-hidden="true">→</span></a></p>
     </div>
   </section>
@@ -330,7 +303,7 @@
     <div class="bot__foot" id="bot-foot"></div>
   </div>
 
-  <script src="assets/site.js" defer></script>
+  <script src="assets/site.js?v=20261212" defer></script>
 
   <template id="__bundler_thumbnail" data-bg-color="#080B11">
     <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
