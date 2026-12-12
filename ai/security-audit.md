@@ -99,7 +99,7 @@ No había HSTS/CSP/X-Frame-Options/X-Content-Type-Options/Referrer-Policy.
 | 7 | Consent Mode v2 antes de los tags de Google + política de privacidad (cookies/terceros) | ✅ hecho en código; **verificar banner en navegador tras deploy** |
 | 8 | Topes de entrada (`infouno_read_json`/`infouno_clamp`) en chat, lead y diagnósticos + `CONNECTTIMEOUT` (el `infouno_dos_clean` del IOI® se reemplazó por el punto 13) | ✅ hecho y probado en local |
 | 9 | `.htaccess`: deny de includes/internos/`.bak`, `www`→apex, caché | ✅ probado contra Apache local; **verificar en prod tras deploy** |
-| 10 | Webhook WhatsApp (cartera): rechazar `app_secret`/`verify_token` vacío o placeholder | ⏳ pendiente |
+| 10 | Webhook WhatsApp (cartera): rechazar `app_secret`/`verify_token` vacío o placeholder | ✅ hecho (2026-12-12): responde 503 y loguea si falta alguno real |
 | 11 | CSP en enforce | 🟡 scripts inline sacados (`assets/gtag-init.js`, `metodo-*/public/*.js`) y `report-uri /csp-report.php` activo; **sigue Report-Only**: mirar el log unos días y pasar a enforce (ver 2026-12-12) |
 | 12 | Cartera: cookie `path` propio / subdominio, límite por IP en login de clientes, `noindex` en admin | 🟡 login: bloqueo por email + IP (hecho, 2026-12-12); falta cookie `path`/subdominio y `noindex` en admin |
 | 13 | IOI®: calcular puntos en el server a partir de las respuestas | ✅ hecho (2026-12-12): `IOIEngine::fromAnswers()` + `ScoringConfig::QUESTIONS` |

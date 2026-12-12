@@ -18,6 +18,23 @@ require_once __DIR__ . '/../includes/leads_lifecycle.php';
 
 $cfg = app_config()['whatsapp'];
 
+/**
+ * ¿El secreto es real? Vacío o con el texto de config.example.php ("TU_…", "UN_STRING_…",
+ * "CAMBIAR_…") no cuenta: con un secreto así cualquiera calcula una firma válida (HMAC con
+ * clave vacía/conocida) o pasa la verificación del GET, y podría inyectar ventas falsas.
+ */
+function secreto_webhook_valido($valor): bool
+{
+    $v = trim((string) $valor);
+    return $v !== '' && !preg_match('/^(TU_|UN_STRING|CAMBIAR|XXX)/i', $v);
+}
+
+if (!secreto_webhook_valido($cfg['app_secret'] ?? '') || !secreto_webhook_valido($cfg['webhook_verify_token'] ?? '')) {
+    log_line('ERROR: webhook de WhatsApp deshabilitado: falta app_secret o webhook_verify_token reales en config/config.php.');
+    http_response_code(503);
+    exit('Webhook no configurado');
+}
+
 // ---------- Verificación del webhook (GET) ----------
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $mode = $_GET['hub_mode'] ?? '';
