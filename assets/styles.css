@@ -398,7 +398,7 @@ p{margin:0}
 
 /* ---------- Calculadora ---------- */
 .calc{position:relative;overflow:hidden;border:1px solid var(--acc-line);border-radius:var(--r-xl);background:radial-gradient(120% 130% at 0% 0%,rgba(62,155,230,.14),transparent 55%),linear-gradient(180deg,var(--panel-2),var(--panel));box-shadow:var(--shadow)}
-.calc__grid{display:grid;grid-template-columns:1fr .9fr}
+.calc__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
 .calc__controls{padding:44px}
 .calc__out{padding:44px;border-left:1px solid var(--line);background:rgba(255,255,255,.015);display:flex;flex-direction:column;gap:18px}
 .ctl{margin-bottom:28px}
@@ -493,10 +493,11 @@ input[type=range].rng::-moz-range-thumb{width:22px;height:22px;border-radius:50%
 [data-theme="light"] .chip,[data-theme="light"] .bot__inrow input{background:#fff}
 
 @media (max-width:860px){
-  .calc__grid{grid-template-columns:1fr}
+  .calc__grid{grid-template-columns:minmax(0,1fr)}
   .calc__out{border-left:0;border-top:1px solid var(--line)}
   .trust-metrics{grid-template-columns:1fr}
 }
+@media (max-width:480px){.calc__controls,.calc__out{padding:26px 20px}}
 
 /* Nota legal dentro del chatbot */
 .bot__legal{display:block;margin-top:8px;font-size:.72rem;line-height:1.45;opacity:.7}

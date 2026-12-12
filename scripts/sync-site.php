@@ -50,9 +50,13 @@ foreach ($pages as $file) {
   }
 
   // 2) ?v= en CSS/JS propios (assets/ y los .js de los diagnósticos). No toca fuentes ni URLs externas.
-  $new = preg_replace(
-    '~((?:href|src)=")(/?(?:\.\./\.\./)?(?:assets/[^"?#]+\.(?:css|js)|metodo-[a-z]+/public/[^"?#]+\.js))(?:\?v=[^"]*)?(")~',
-    '${1}${2}?v=' . $ver . '${3}',
+  // En --check se respeta la versión que ya tiene cada referencia (solo importa que exista).
+  $new = preg_replace_callback(
+    '~((?:href|src)=")(/?(?:\.\./\.\./)?(?:assets/[^"?#]+\.(?:css|js)|metodo-[a-z]+/public/[^"?#]+\.js))(?:\?v=([^"]*))?(")~',
+    function ($m) use ($check, $ver) {
+      $v = ($check && ($m[3] ?? '') !== '') ? $m[3] : $ver;
+      return $m[1] . $m[2] . '?v=' . $v . $m[4];
+    },
     $new
   );
 
