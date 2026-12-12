@@ -4,6 +4,22 @@ Registro de lo implementado y lo pendiente. Espejo operativo de la Fase 1.5/1.6 
 
 ---
 
+## ✅ Copy sin promesa de WordPress (2026-12-12)
+
+- **`index.html`**: `meta description` ya no dice "estabilidad de WordPress" (el sitio es HTML estático); queda alineada con `og:description`.
+- **`servicios.html`**: la bajada del hero deja de decir "Sitio en WordPress"; la FAQ "¿Trabajan con WordPress?" se mantiene (WordPress es una capacidad, no un límite).
+- Pendiente: `ai-kb/kb_infouno.md` (líneas 4 y 7) todavía menciona WordPress + MySQL; es lo que dice el bot, no se tocó sin pedido.
+
+---
+
+## ✅ URLs limpias de los diagnósticos + footer común (2026-12-12)
+
+- **`/metodo-uno/` y `/metodo-dos/`** son ahora las URLs públicas (antes `/metodo-uno/public/metodo-uno-nivel1.html`). El `.htaccess` redirige (301) la larga vieja a la limpia. `canonical`, `og:url`, `sitemap.xml` y el enlace del home apuntan a la limpia.
+- **Footer común** (`partials/footer.html`): suma el enlace a **Nosotros** (antes solo lo tenía el footer de contacto) → mejor enlazado interno.
+- Google Consent Mode/GTM/gtag pasaron a `assets/gtag-init.js` (misma lógica, un solo archivo); sin cambios en `title`/`description`/H1.
+
+---
+
 ## ✅ Sprint 1 — Cimientos técnicos + on-page base (2026-06-17)
 
 - **`robots.txt`** (raíz): permite páginas públicas, bloquea backend (`chat.php`, `lead.php`, `db_lead.php`, `config*.php`) e internos (`/ai/`, `/ai-kb/`, `/db/`, `/sin-publicar/`), referencia el sitemap.

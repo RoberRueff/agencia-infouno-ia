@@ -1,6 +1,6 @@
 # Análisis del Proyecto — Estado Actual vs Objetivo
 
-> Documento de análisis técnico. Contrasta lo que la documentación de `ai/` describe como **arquitectura objetivo** con lo que el repositorio **realmente implementa hoy**. Fecha de análisis: 2026-06-17.
+> Documento de análisis técnico. Contrasta lo que la documentación de `ai/` describe como **arquitectura objetivo** con lo que el repositorio **realmente implementa hoy**. Fecha de análisis: 2026-06-17 (estado actualizado el 2026-12-12: ver Fase 1.7).
 
 ---
 
@@ -27,12 +27,17 @@ agencia-infouno-ia/                 (raíz = solo lo que se publica/opera)
 ├── chat.php                Proxy del bot "Uno" al LLM compatible con OpenAI (OpenAI/Gemini según api_base; function calling, fallback al guion)
 ├── lead.php                Receptor de leads (formulario + bot) → delega en db_lead.php
 ├── db_lead.php             Persistencia compartida: sanitización + validación + scoring/VIP + upsert + email
-├── ratelimit.php           Rate-limit anti-abuso (file-based) para chat.php/lead.php + anti-spam (honeypot)
+├── ratelimit.php           Rate-limit anti-abuso (file-based) para chat.php/lead.php/diagnósticos + anti-spam (honeypot) + limpieza de contadores
+├── llm.php                 Única llamada al LLM (chat.php + Método UNO + Método DOS)
+├── csp-report.php          Receptor de reportes de la CSP (Report-Only)
+├── partials/ · scripts/    header/footer comunes + sync-site.php (propaga partes comunes y versiona ?v= de CSS/JS)
+├── tests/LeadTest.php      Tests de la parte pura de leads
 ├── config.php              Credenciales MySQL + OpenAI + emails (NO se versiona)
 ├── config.sample.php       Plantilla versionada de config.php (sin credenciales)
 ├── robots.txt              Reglas de rastreo + referencia al sitemap (SEO)
-├── sitemap.xml             Mapa de las 9 URLs públicas (8 páginas + landing Método UNO) para Search Console (SEO)
+├── sitemap.xml             Mapa de las 10 URLs públicas (8 páginas + `/metodo-uno/` y `/metodo-dos/`) para Search Console (SEO)
 ├── assets/
+│   ├── gtag-init.js        Consent Mode v2 + GTM + gtag/Ads (una sola copia; sin scripts inline)
 │   ├── site.js             TODA la lógica frontend: WhatsApp, calculadora, bot "Uno", agenda, leads, Tweaks
 │   ├── styles.css          Estilos (temas dark/light, acentos, tipografías)
 │   ├── home.css            Estilos del rediseño, home + contacto + nosotros (navy + naranja, Inter; pisa tokens de styles.css/Tweaks)
@@ -136,6 +141,14 @@ agencia-infouno-ia/                 (raíz = solo lo que se publica/opera)
 - ✅ FAQ alineado a la narrativa de marca (Anthropic/Claude) y al guardrail G2 (sin precios).
 - ✅ Landing dedicada de la **calculadora de ROI** (`calculadora-roi.html`): widget reutilizado (`initCalc` en `site.js`), copy propio orientado a ahorro/ROI, explicador, FAQ + `FAQPage`, en sitemap y enlazada desde el footer de todo el sitio.
 - Pendiente (Sprint 2+): FAQ en el home, imagen OG dedicada (1200×630), migración a silos `/soluciones/…` con redirects 301.
+
+**Fase 1.7 — Endurecimiento tras la auditoría del repo** ✅ implementada (2026-12-12)
+- ✅ Avisos de lead atómicos (sin duplicados) con reintento; "no tengo web" ya no suma como "tiene web".
+- ✅ Una sola llamada al LLM (`llm.php`); `infouno_save_lead` dividido en parte pura + guardado, con tests (`tests/LeadTest.php`).
+- ✅ IOI® calculado en el server a partir de las respuestas (`IOIEngine::fromAnswers`).
+- ✅ Sin scripts inline + `report-uri` de la CSP (sigue Report-Only), `?v=` en CSS/JS, partes comunes en `partials/`, URLs `/metodo-uno/` y `/metodo-dos/` con 301.
+- ✅ Cartera: bloqueo de login por email + IP; break-glass con 2FA obligatorio cuando hay dueños nombrados.
+- Pendiente: pasar la CSP a enforce tras mirar el log; Turnstile/Cloudflare para el tope global; cifras públicas y copy de WordPress en `ai-kb/kb_infouno.md`.
 
 **Fase 2 — Plataforma objetivo**
 - Migrar a WordPress + MySQL si el negocio lo justifica; mantener Core Web Vitals.

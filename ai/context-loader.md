@@ -39,10 +39,15 @@
 | `chat.php` | Proxy del bot "Uno" al LLM vía API compatible con OpenAI (OpenAI `gpt-4o-mini` / Gemini `gemini-2.5-flash` según `api_base`, T=0.3) con *function calling* (`guardar_lead`, `listo_para_agendar`) y fallback al guion. La API key vive solo aquí (vía `config.php`). |
 | `lead.php` | Receptor de leads (formulario + bot scripteado). Delega la persistencia en `db_lead.php`. |
 | `db_lead.php` | Persistencia compartida (`lead.php` + `chat.php` + los dos diagnósticos): sanitización, validación tel/email, mapeo a taxonomía, scoring/VIP (R3), upsert por `session_id` (R4) y email. **Fallback sin DB:** si MySQL no responde (o falla el `prepare`/`INSERT`), el lead **no se pierde**: sale por email con asunto `[LEAD SIN GUARDAR]`. Sin DB no se puede leer `lead_notified`, así que el candado anti-duplicado es un archivo por sesión fuera del webroot (`sys_get_temp_dir()`, igual que `ratelimit.php`). |
+| `llm.php` | Única llamada al LLM compatible con OpenAI (`infouno_llm`, `infouno_llm_text`): la usan `chat.php`, `diagnostico.php` y `diagnostico2.php`. Cambiar timeout/proveedor/logging se hace acá. |
+| `csp-report.php` | Receptor de reportes de la CSP (Report-Only): una línea en el log por violación, con rate-limit. |
+| `assets/gtag-init.js` | Consent Mode v2 (todo denegado) + GTM + gtag/Ads. Una sola copia, cargada en el `<head>` de las 10 páginas (sin scripts inline: CSP). |
+| `partials/` + `scripts/sync-site.php` | Header/footer comunes y el script que los propaga a las páginas y pone `?v=` a CSS/JS. `index.html` no usa los partials. |
+| `tests/LeadTest.php` | Tests de `infouno_lead_prepare()` (scoring/VIP, teléfono, email, accionable). `php tests/LeadTest.php`. |
 | `ratelimit.php` | Rate-limit anti-abuso (file-based, sin deps) para `chat.php`, `lead.php`, `diagnostico.php` y `diagnostico2.php`; incluye `infouno_read_json()` (tope de bytes) e `infouno_clamp()` (recorte de strings/ítems) para todo input que llega al LLM; anti-spam de leads (honeypot + throttling). Ver `ai/security-audit.md` (H1/M2). |
-| `metodo-uno/public/metodo-uno-nivel1.html` | Landing del **Método UNO® — Diagnóstico Nivel 1**: wizard de 4 pasos (JS inline). Postea a `diagnostico.php`. Enlazada desde el nav/CTA del home. El resultado se puede **descargar en PDF** (`window.print()` + `@media print`; sin librerías, texto seleccionable). |
+| `metodo-uno/public/metodo-uno-nivel1.html` (+ `.js` propio) | Landing del **Método UNO® — Diagnóstico Nivel 1** (URL pública `/metodo-uno/`): wizard de 4 pasos. Postea a `diagnostico.php`. Enlazada desde el nav/CTA del home. El resultado se puede **descargar en PDF** (`window.print()` + `@media print`; sin librerías, texto seleccionable). |
 | `metodo-uno/public/diagnostico.php` | Endpoint del diagnóstico: valida + honeypot + rate-limit, **persiste el lead** (`db_lead.php`, `source=metodo-uno`) y proxea al LLM reusando `config.php`. PHP, sin Node. |
-| `metodo-dos/public/metodo-dos-nivel2.html` | Landing del **Método DOS® — Diagnóstico Inteligente Nivel 2 (IOI®)**: wizard de 4 fases (JS inline). Postea a `diagnostico2.php`. Enlazada desde el CTA del home. El resultado se puede **descargar en PDF** (`window.print()` + `@media print`; sin librerías, texto seleccionable). |
+| `metodo-dos/public/metodo-dos-nivel2.html` (+ `.js` propio) | Landing del **Método DOS® — Diagnóstico Inteligente Nivel 2 (IOI®)** (URL pública `/metodo-dos/`): wizard de 4 fases; manda solo las respuestas (`answers`). Postea a `diagnostico2.php`. Enlazada desde el CTA del home. El resultado se puede **descargar en PDF** (`window.print()` + `@media print`; sin librerías, texto seleccionable). |
 | `metodo-dos/public/diagnostico2.php` | Endpoint del Nivel 2: rate-limit + honeypot, calcula el **IOI® determinístico** (`src/Scoring/IOIEngine.php`), **persiste el lead** (`db_lead.php`, `source=metodo-dos`) y pide el narrativo al LLM (`config.php`). |
 | `metodo-dos/src/Scoring/IOIEngine.php` | Motor IOI® (lógica pura, testeable): normalización, fórmula ponderada, costo de inacción, veredicto, puntos críticos, `diagnose()`. |
 | `metodo-dos/src/Scoring/ScoringConfig.php` | Configuración tuneable del scoring: pesos de fases, valor/hora, semanas, rangos de veredicto. |
@@ -56,8 +61,6 @@
 | `ai-kb/kb_infouno.md` | Base de conocimiento del bot "Uno" (se inyecta en el system prompt de `chat.php`). |
 | `db/schema.sql` | DDL de la tabla `wp_infouno_leads` (pegar en phpMyAdmin). |
 | `assets/styles.css` | Estilos (temas dark/light, acentos, tipografías). |
-| `assets/home.css` | Estilos del rediseño, **solo en home, contacto y nosotros** (navy + naranja, Inter). Redefine tokens `--acc*`, `--ff-*` con `!important` para ganarle al panel Tweaks. |
-| `assets/casos/` | Fotos de los casos de éxito de la home. |
 | `sin-publicar/uploads/blueprint_home_infouno.md` | Especificación funcional de la home (embudo). |
 | `sin-publicar/` | Material no publicado: export viejo, zip, documentos fuente y capturas. |
 | `ai/analysis.md` | **Análisis estado actual vs objetivo + roadmap (LEER PRIMERO).** |
@@ -69,6 +72,10 @@
 | `ai/templates/execution.md` | Esqueleto de trabajo de la sesión. |
 | `ai/deploy-checklist.md` | Procedimiento de deploy en DonWeb/cPanel + troubleshooting (config.php, MySQL, Gemini). |
 | `ai/security-audit.md` | Auditoría de seguridad (SQLi/XSS/secretos/rate-limit/headers) + roadmap de remediación. |
+| `ai/brand.md` | Marca y textos: paleta, tipografía, efecto de botones, tono, cifras/clientes publicables, CTAs y decisiones de marca pendientes. |
+| `cartera/` | Portal de clientes (app PHP aparte, con login): dashboard, admin, WhatsApp (cola + webhook), Google/Meta Ads, crons y migraciones SQL. Raíz pública `cartera/public/`. No se sube con el sitio. |
+| `docs/superpowers/` | Specs y planes de features grandes (`specs/`, `plans/`), con fecha en el nombre. |
+| `.claude/` | `hooks/php-lint.php` (corre `php -l` al editar) y skills del repo: `verificar-sitio`, `preparar-deploy`. |
 | `seo/` | Documentación y seguimiento SEO (keyword map, bitácora, checklist manual). Solo docs; `robots.txt`/`sitemap.xml` y las páginas viven en la raíz. |
 | `robots.txt` / `sitemap.xml` | Archivos funcionales SEO (raíz). Reglas de rastreo y mapa de URLs. |
 
@@ -78,6 +85,7 @@
 - **Seguridad:** sin claves de API ni credenciales en el cliente; webhooks por HTTPS.
 - **Coherencia comercial:** tono directo, orientado a conversión (T = 0.3).
 - **Idioma:** todo en español.
+- **Marca:** diseño, CSS, textos visibles y cifras siguen `ai/brand.md` (no inventar métricas, clientes ni precios).
 
 ## Paso 5 — Checklist de Salida del Loader
 

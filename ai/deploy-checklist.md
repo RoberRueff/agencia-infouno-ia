@@ -11,12 +11,16 @@ DonWeb. Nace de los errores reales del primer deploy: todos eran **silenciosos**
 
 ## 0. Qué se sube y qué NO
 
-- **Se sube** (FTP/File Manager): los `.html`, `assets/`, `chat.php`, `lead.php`,
-  `db_lead.php`, `ratelimit.php`, `.htaccess`, `robots.txt`, `sitemap.xml`, `ai-kb/`.
-  Tras subir, verificar: `ai-kb/kb_infouno.md`, `db_lead.php` y `README.md` dan **403**; `www.` redirige 301 al apex; el chat responde; el banner de cookies aparece y "Rechazar" no carga tags de Google.
+- **Antes de subir** (en tu máquina): `php scripts/sync-site.php` (regenera header/footer desde `partials/` y
+  pone `?v=<fecha>` a CSS/JS: sin eso los visitantes ven JS viejo hasta 24 h) y `php tests/LeadTest.php` +
+  `php metodo-dos/tests/IOIEngineTest.php`. `php scripts/sync-site.php --check` dice si algo quedó desfasado.
+- **Se sube** (FTP/File Manager): los `.html`, `assets/` (incluye `gtag-init.js`), `chat.php`, `lead.php`,
+  `db_lead.php`, `ratelimit.php`, `llm.php`, `csp-report.php`, `.htaccess`, `robots.txt`, `sitemap.xml`, `ai-kb/`,
+  `metodo-uno/` y `metodo-dos/` (los `.js` de `public/` también).
+  Tras subir, verificar: `ai-kb/kb_infouno.md`, `db_lead.php`, `llm.php` y `README.md` dan **403**; `/metodo-uno/` y `/metodo-dos/` abren y la URL larga vieja redirige 301; `www.` redirige 301 al apex; el chat responde; el banner de cookies aparece y "Rechazar" no carga tags de Google.
 - **NO se sube desde el repo** (está en `.gitignore`): **`config.php`** → se crea a mano en el
   server (Paso 4). Es la causa #1 de backend caído tras un deploy.
-- **No hace falta en producción:** `ai/`, `seo/`, `db/`, `sin-publicar/` (son docs/fuente).
+- **No hace falta en producción:** `ai/`, `seo/`, `db/`, `sin-publicar/`, `partials/`, `scripts/`, `tests/` (docs, fuente y herramientas; el `.htaccess` los bloquea igual).
 
 ---
 

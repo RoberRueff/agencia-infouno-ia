@@ -46,7 +46,7 @@ Necesita PHP (el wizard se ve como estático, pero el envío llama a
 ```bash
 # desde la raíz del proyecto, con un config.php válido
 php -S localhost:8000
-# y abrir http://localhost:8000/metodo-uno/public/metodo-uno-nivel1.html
+# y abrir http://localhost:8000/metodo-uno/public/metodo-uno-nivel1.html  (en producción: /metodo-uno/, ver .htaccess)
 ```
 
 Sin PHP, el formulario se muestra pero el envío del diagnóstico no responde.
@@ -55,5 +55,5 @@ Sin PHP, el formulario se muestra pero el envío del diagnóstico no responde.
 
 | Archivo | Propósito |
 |---|---|
-| `public/metodo-uno-nivel1.html` | Wizard de 4 pasos + JS inline. Postea a `diagnostico.php`. |
+| `public/metodo-uno-nivel1.html` | Wizard de 4 pasos (su JS vive en `metodo-uno-nivel1.js`: sin scripts inline por la CSP). Postea a `diagnostico.php`. |
 | `public/diagnostico.php` | Endpoint: valida, persiste el lead y proxea al LLM. |
