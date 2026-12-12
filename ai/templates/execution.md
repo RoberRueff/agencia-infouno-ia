@@ -8,7 +8,7 @@
 
 - **Proyecto:** Infouno — Agencia IA (sitio web + chatbot conversacional con IA).
 - **Stack actual:** HTML estático (8 páginas) + `assets/site.js` · PHP sobre DonWeb/cPanel (`chat.php`, `lead.php`, `db_lead.php`) · LLM vía API compatible con OpenAI, proveedor configurable por `api_base` (OpenAI `gpt-4o-mini` / Gemini `gemini-2.5-flash`, T=0.3) con fallback al guion · MySQL (`wp_infouno_leads`).
-- **Stack objetivo (pendiente):** WordPress (Core v6+) + Elementor · orquestación Make/Node.js.
+- **Stack objetivo (pendiente):** orquestación Make/Node.js (opcional). WordPress **descartado por el momento** (decisión 2026-12-12): el sitio sigue siendo HTML estático + PHP.
 - **Idioma de trabajo:** Español.
 - **Referencia de arquitectura:** ver `ai/architecture.md`.
 

@@ -86,7 +86,7 @@ agencia-infouno-ia/                 (raíz = solo lo que se publica/opera)
 
 | Área | Objetivo documentado | Estado real | Brecha |
 |---|---|---|---|
-| **Frontend** | WordPress v6+ + Elementor (SSR, Core Web Vitals) | HTML estático servido tal cual | Migrar a WP o asumir estático como definitivo |
+| **Frontend** | WordPress v6+ + Elementor (SSR, Core Web Vitals) | HTML estático servido tal cual | Decidido (2026-12-12): WordPress descartado por el momento; el estático es el rumbo |
 | **Motor IA** | OpenAI GPT-4o, T=0.3, RAG | Agente conversacional vía `chat.php` (API compatible con OpenAI: OpenAI `gpt-4o-mini` o Gemini `gemini-2.5-flash` según `api_base`, T=0.3), con fallback al guion | ✅ Implementado (KB en archivo, sin RAG por ahora) |
 | **Persistencia** | MySQL `wp_infouno_leads` | MySQL `wp_infouno_leads` vía `lead.php`/`db_lead.php` (upsert por `session_id`, scoring/VIP, email) | ✅ Implementado (falta solo MySQL nativo de WP) |
 | **Orquestación** | Make / Node.js + webhooks HTTPS | Ninguna | Sin middleware |
@@ -148,10 +148,10 @@ agencia-infouno-ia/                 (raíz = solo lo que se publica/opera)
 - ✅ IOI® calculado en el server a partir de las respuestas (`IOIEngine::fromAnswers`).
 - ✅ Sin scripts inline + `report-uri` de la CSP (sigue Report-Only), `?v=` en CSS/JS, partes comunes en `partials/`, URLs `/metodo-uno/` y `/metodo-dos/` con 301.
 - ✅ Cartera: bloqueo de login por email + IP; break-glass con 2FA obligatorio cuando hay dueños nombrados.
-- Pendiente: pasar la CSP a enforce tras mirar el log; Turnstile/Cloudflare para el tope global; cifras públicas y copy de WordPress en `ai-kb/kb_infouno.md`.
+- Pendiente: pasar la CSP a enforce tras mirar el log; Turnstile/Cloudflare para el tope global; cifras públicas. (El copy de WordPress de `ai-kb/kb_infouno.md` ya se reescribió.)
 
 **Fase 2 — Plataforma objetivo**
-- Migrar a WordPress + MySQL si el negocio lo justifica; mantener Core Web Vitals.
+- ~~Migrar a WordPress + MySQL~~ — descartado por el momento (2026-12-12); mantener el sitio estático y los Core Web Vitals.
 - ✅ Agenda integrada (agendador embebido). Pendiente opcional: orquestación (Make/n8n) si se quiere sync a CRM.
 - Incorporar capa cognitiva (OpenAI) con los guardrails de `guardrails.md` solo cuando el bot deje de ser scripteado.
 

@@ -7,8 +7,9 @@ Registro de lo implementado y lo pendiente. Espejo operativo de la Fase 1.5/1.6 
 ## ✅ Copy sin promesa de WordPress (2026-12-12)
 
 - **`index.html`**: `meta description` ya no dice "estabilidad de WordPress" (el sitio es HTML estático); queda alineada con `og:description`.
-- **`servicios.html`**: la bajada del hero deja de decir "Sitio en WordPress"; la FAQ "¿Trabajan con WordPress?" se mantiene (WordPress es una capacidad, no un límite).
-- Pendiente: `ai-kb/kb_infouno.md` (líneas 4 y 7) todavía menciona WordPress + MySQL; es lo que dice el bot, no se tocó sin pedido.
+- **`servicios.html`**: la bajada del hero deja de decir "Sitio en WordPress"; la FAQ "¿Trabajan con WordPress?" se actualizó después (ver abajo).
+- `ai-kb/kb_infouno.md` (lo que le dice el bot a los clientes) también se reescribió sin WordPress + MySQL (2026-12-12).
+- **WordPress descartado por el momento:** la FAQ "¿Trabajan con WordPress?" de `servicios.html` (visible y `FAQPage` JSON-LD, texto espejo) ahora responde que por el momento no, y se quitó "WordPress es una de nuestras capacidades" de la card de Desarrollo Web. La pregunta se mantiene (tiene intención de búsqueda). Docs `ai/` alineados.
 
 ---
 

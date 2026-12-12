@@ -7,7 +7,7 @@ Organizado por pilar e intención de búsqueda. Base de arranque; validar y ampl
 
 | Intención | Keywords |
 |---|---|
-| Transaccional | desarrollo web con inteligencia artificial · agencia de desarrollo web Argentina · diseño web para pymes · páginas web inteligentes · desarrollo web profesional WordPress |
+| Transaccional | desarrollo web con inteligencia artificial · agencia de desarrollo web Argentina · diseño web para pymes · páginas web inteligentes · ~~desarrollo web profesional WordPress~~ (descartada: ya no ofrecemos WordPress) |
 | Long tail | página web con chatbot integrado · cómo hacer una web que venda sola · web para pyme que capta clientes |
 
 ## Pilar B — Automatización / chatbots

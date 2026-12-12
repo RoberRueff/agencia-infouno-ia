@@ -16,7 +16,7 @@
 
 **Estado actual (lo que hay en el repo):** sitio **HTML estático** (8 páginas) + `assets/styles.css` + `assets/site.js`, **más una capa backend en PHP** sobre DonWeb/cPanel. El frontend (calculadora ROI, bot "Uno", formulario, agenda) vive en `site.js`. El bot "Uno" corre en **dos modos**: IA real vía `chat.php` (LLM compatible con OpenAI — OpenAI `gpt-4o-mini` o Gemini `gemini-2.5-flash` según `api_base`, T=0.3, con *function calling*) y, si la IA no está disponible, degrada al **guion scripteado**. Los leads se **persisten paso a paso** en MySQL (`wp_infouno_leads`) vía `lead.php`/`db_lead.php`, con scoring/VIP y aviso por email; el cierre ofrece agenda embebida y/o WhatsApp. **Todavía NO hay** WordPress/Elementor ni orquestación (Make/Node.js): esas dos capas siguen siendo objetivo.
 
-**Arquitectura objetivo (`ai/architecture.md`):**
+**Arquitectura objetivo (`ai/architecture.md`) — ojo: WordPress/Elementor quedó descartado por el momento (2026-12-12); las capas 1 y 5 de abajo son del plan original, no el rumbo actual:**
 
 1. **Presentación (Frontend):** WordPress v6+ + Elementor. Foco SEO y Core Web Vitals (LCP < 2.5s).
 2. **Edge / Agent:** Script de Voiceflow / Typebot inyectado de forma asíncrona.

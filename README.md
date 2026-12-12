@@ -56,7 +56,7 @@ flowchart TD
 
 | Capa | Hoy | Objetivo |
 |---|---|---|
-| Presentación | HTML estático (7 páginas) + `assets/site.js` | WordPress v6+ + Elementor |
+| Presentación | HTML estático (10 páginas) + `assets/site.js` | Se mantiene estático (WordPress descartado por el momento) |
 | Cognitiva (IA) | `chat.php` → OpenAI `gpt-4o-mini` (T=0.3), function calling, fallback al guion | + RAG selectivo |
 | Datos | MySQL `wp_infouno_leads` (`lead.php` / `db_lead.php`) | + CRM / Google Calendar |
 | Orquestación | — | Make / Node.js (webhooks) |
