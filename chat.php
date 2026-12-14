@@ -23,6 +23,7 @@ if (!$enabled) { echo json_encode(['ok' => true, 'enabled' => false, 'reply' => 
 
 // Rate limiting (H1): protege el endpoint pago del abuso económico. Solo POST.
 require_once __DIR__ . '/ratelimit.php';
+require_once __DIR__ . '/llm.php';
 $rl = infouno_rate_check($cfg);
 if (!$rl['ok']) {
   http_response_code(429);
@@ -110,7 +111,7 @@ $readyToClose = false;
 $savedFields = [];
 
 for ($i = 0; $i < 3; $i++) {
-  $resp = infouno_openai($cfg, $messages, $tools);
+  $resp = infouno_llm($cfg, $messages, ['tools' => $tools, 'max_tokens' => 450, 'label' => 'chat']);
   if (!$resp || empty($resp['choices'][0]['message'])) {
     http_response_code(502);
     echo json_encode(['ok' => false, 'error' => 'openai']);
@@ -157,30 +158,3 @@ for ($i = 0; $i < 3; $i++) {
 
 // Si agotó el bucle de tools sin texto final
 echo json_encode(['ok' => true, 'reply' => '¿Coordinamos una llamada de 15 min para verlo en detalle?', 'readyToClose' => $readyToClose, 'leadFields' => new stdClass()]);
-
-/** Llama a un endpoint Chat Completions (OpenAI / Gemini / compatible). Devuelve el array decodificado o null. */
-function infouno_openai($cfg, $messages, $tools) {
-  $payload = json_encode([
-    'model'       => $cfg['openai_model'] ?? 'gpt-4o-mini',
-    'temperature' => 0.3,
-    'max_tokens'  => 450,
-    'messages'    => $messages,
-    'tools'       => $tools,
-  ]);
-  // Endpoint configurable (config.php → 'api_base'). Por defecto, OpenAI.
-  $endpoint = !empty($cfg['api_base']) ? $cfg['api_base'] : 'https://api.openai.com/v1/chat/completions';
-  $ch = curl_init($endpoint);
-  curl_setopt_array($ch, [
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_POST           => true,
-    CURLOPT_HTTPHEADER     => ['Content-Type: application/json', 'Authorization: Bearer ' . $cfg['openai_key']],
-    CURLOPT_POSTFIELDS     => $payload,
-    CURLOPT_CONNECTTIMEOUT => 5,
-    CURLOPT_TIMEOUT        => 30,
-  ]);
-  $raw  = curl_exec($ch);
-  $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-  curl_close($ch);
-  if ($raw === false || $code !== 200) return null;
-  return json_decode($raw, true);
-}

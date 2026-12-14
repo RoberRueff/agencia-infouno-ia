@@ -1,28 +1,8 @@
 <!DOCTYPE html>
 <html lang="es-AR">
 <head>
-<!-- Consent Mode v2: debe ir ANTES de cualquier tag de Google. Todo denegado hasta que el usuario acepte (site.js). -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied', wait_for_update:500});
-</script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PWQFQZWJ');</script>
-<!-- End Google Tag Manager -->
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18453126520"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'AW-18453126520');
-</script>
+<!-- Google: consentimiento por defecto; GTM/Ads solo se cargan tras aceptar el banner (assets/gtag-init.js + site.js) -->
+<script src="/assets/gtag-init.js?v=20261212c"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Política de Privacidad — Infouno</title>
@@ -43,102 +23,109 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/styles.css?v=20261212c">
+<link rel="stylesheet" href="assets/home.css?v=20261212c">
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PWQFQZWJ"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 
-<header class="nav" data-screen-label="privacidad">
+<!-- @header label="Privacidad" -->
+<header class="nav" data-screen-label="Privacidad">
   <div class="wrap nav__row">
-    <a class="brand" href="index.html"><img src="assets/logo.png" alt="Infouno" width="32" height="32"><span>info<b>uno</b><span class="brand__ia">.ia</span></span></a>
-    <nav class="nav__links">
-      <a href="metodo-uno/public/metodo-uno-nivel1.html" style="color:var(--acc-2);display:inline-flex;align-items:center;gap:6px">
-        <span style="width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px 1px var(--acc);flex-shrink:0"></span>
-        Diagnóstico IA
-      </a>
-      <a href="metodo-dos/public/metodo-dos-nivel2.html" style="color:var(--acc-2);background:var(--acc-soft);border:1px solid var(--acc-line);border-radius:12px;padding:9px 16px;display:inline-flex;align-items:center;gap:6px">
-        <span style="width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px 1px var(--acc);flex-shrink:0"></span>
-        Diagnóstico IOI®
-      </a>
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="Infouno" width="32" height="32"><span>infouno<span class="brand__ia">.ia</span></span></a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="index.html#servicios">Servicios</a>
+      <a href="index.html#casos">Casos de éxito</a>
+      <a href="index.html#proceso">Cómo trabajamos</a>
+      <a href="contacto.html">Contacto</a>
     </nav>
     <div class="nav__cta">
-      <a class="btn btn--ghost" href="contacto.html">Hablemos</a>
-      <a class="btn btn--wa" data-wa="Hola Infouno 👋 Quiero un diagnóstico gratuito para mi negocio.">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Z"/></svg>
-        WhatsApp
-      </a>
+      <a class="btn btn--wa btn--sm nav__wa" data-wa="Hola Infouno 👋 Quiero hacer una consulta." aria-label="WhatsApp 11 5939-7079">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.82 2.42a8.2 8.2 0 0 1 2.42 5.82c0 4.54-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.25 8.25-8.25Zm-4.5 4.3c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.62s1.13 3.04 1.29 3.25c.16.21 2.21 3.38 5.42 4.62.76.29 1.35.46 1.81.6.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/></svg>11 5939-7079</a>
+      <a class="btn btn--orange btn--sm" href="#" data-open-agenda>Agendar demo</a>
     </div>
-    <button class="nav__toggle" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <button class="nav__toggle" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
+<!-- @/header -->
 
-<section class="phero">
-  <div class="hero__bg"><div class="gline"></div><div class="glow glow--acc" style="width:560px;height:560px;top:-240px;left:60%"></div></div>
+<main>
+<section class="cta3 chero">
+  <span class="ring ring--a" aria-hidden="true"></span>
+  <span class="ring ring--c" aria-hidden="true"></span>
   <div class="wrap">
-    <span class="eyebrow eyebrow--green">Legales</span>
-    <h1 class="h-display">Política de Privacidad</h1>
-    <p class="lead">Protección de Datos Personales en conformidad con la <b>Ley N° 25.326</b> de la República Argentina.</p>
+    <span class="kick">Legales</span>
+    <h1>Política de Privacidad</h1>
+    <p>Protección de Datos Personales en conformidad con la <b>Ley N° 25.326</b> de la República Argentina.</p>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap" style="max-width:820px">
-    <div class="card" style="padding:34px">
+<section class="lsec">
+  <div class="wrap">
+    <div class="ldoc">
 
-      <h2 class="h-3">1. Responsable de los datos</h2>
-      <p class="muted">Infouno (infouno.com.ar), consultora tecnológica con domicilio en la República Argentina, es responsable del tratamiento de los datos personales recolectados a través de este sitio. Consultas: <a href="mailto:ventas@infouno.com.ar">ventas@infouno.com.ar</a>.</p>
+      <h2>1. Responsable de los datos</h2>
+      <p>Infouno (infouno.com.ar), consultora tecnológica con domicilio en la República Argentina, es responsable del tratamiento de los datos personales recolectados a través de este sitio. Consultas: <a href="mailto:ventas@infouno.com.ar">ventas@infouno.com.ar</a>.</p>
 
-      <h2 class="h-3" style="margin-top:28px">2. Qué datos recolectamos</h2>
-      <p class="muted">A través del formulario de contacto, la calculadora y el asistente conversacional "Uno" podemos recolectar: nombre, rubro o actividad, empresa, situación web, tamaño del equipo, número de WhatsApp, correo electrónico y el origen de la visita (parámetros UTM de campañas). Solo recolectamos los datos que vos nos proporcionás voluntariamente.</p>
+      <h2>2. Qué datos recolectamos</h2>
+      <p>A través del formulario de contacto, la calculadora y el asistente conversacional "Uno" podemos recolectar: nombre, rubro o actividad, empresa, situación web, tamaño del equipo, número de WhatsApp, correo electrónico y el origen de la visita (parámetros UTM de campañas). Solo recolectamos los datos que vos nos proporcionás voluntariamente.</p>
 
-      <h2 class="h-3" style="margin-top:28px">3. Finalidad y uso exclusivo</h2>
-      <p class="muted">Los datos se utilizan <b>de forma exclusiva por Infouno</b> para responder tu consulta, coordinar una consultoría comercial y enviarte información relacionada con nuestros servicios. <b>No vendemos, cedemos ni compartimos</b> tus datos con terceros ajenos a la prestación del servicio.</p>
+      <h2>3. Finalidad y uso exclusivo</h2>
+      <p>Los datos se utilizan <b>de forma exclusiva por Infouno</b> para responder tu consulta, coordinar una consultoría comercial y enviarte información relacionada con nuestros servicios. <b>No vendemos, cedemos ni compartimos</b> tus datos con terceros ajenos a la prestación del servicio.</p>
 
-      <h2 class="h-3" style="margin-top:28px">4. Base legal y consentimiento</h2>
-      <p class="muted">El tratamiento se basa en tu consentimiento, otorgado al completar el formulario o al dejar tus datos en el asistente. Podés revocarlo en cualquier momento escribiéndonos.</p>
+      <h2>4. Base legal y consentimiento</h2>
+      <p>El tratamiento se basa en tu consentimiento, otorgado al completar el formulario o al dejar tus datos en el asistente. Podés revocarlo en cualquier momento escribiéndonos.</p>
 
-      <h2 class="h-3" style="margin-top:28px">5. Conservación y seguridad</h2>
-      <p class="muted">Los datos se almacenan en una base de datos con acceso restringido y se conservan mientras dure la relación comercial o hasta que solicites su eliminación. Aplicamos medidas técnicas razonables (sanitización de entradas y consultas parametrizadas) para protegerlos.</p>
+      <h2>5. Conservación y seguridad</h2>
+      <p>Los datos se almacenan en una base de datos con acceso restringido y se conservan mientras dure la relación comercial o hasta que solicites su eliminación. Aplicamos medidas técnicas razonables (sanitización de entradas y consultas parametrizadas) para protegerlos.</p>
 
-      <h2 class="h-3" style="margin-top:28px">6. Cookies y medición</h2>
-      <p class="muted">Usamos cookies de medición y publicidad de Google (Google Analytics 4 y Google Ads) <b>solo si las aceptás</b> en el aviso de cookies. Mientras no aceptes, no se cargan ni se guardan. Podés rechazarlas sin perder ninguna funcionalidad del sitio, y cambiar tu decisión borrando los datos del sitio en tu navegador.</p>
+      <h2>6. Cookies y medición</h2>
+      <p>Usamos cookies de medición y publicidad de Google (Google Analytics 4 y Google Ads) <b>solo si las aceptás</b> en el aviso de cookies. Mientras no aceptes, no se cargan ni se guardan. Podés rechazarlas sin perder ninguna funcionalidad del sitio, y cambiar tu decisión borrando los datos del sitio en tu navegador.</p>
 
-      <h2 class="h-3" style="margin-top:28px">7. Terceros que intervienen</h2>
-      <p class="muted">Para prestar el servicio usamos proveedores que pueden procesar datos fuera de Argentina: un proveedor de modelos de IA (Google Gemini u OpenAI) para generar las respuestas del asistente y los diagnósticos, Google (medición y publicidad), Cal.com (agenda) y herramientas de automatización para avisarnos de nuevos contactos. Les enviamos solo lo necesario para esa función.</p>
+      <h2>7. Terceros que intervienen</h2>
+      <p>Para prestar el servicio usamos proveedores que pueden procesar datos fuera de Argentina: un proveedor de modelos de IA (Google Gemini u OpenAI) para generar las respuestas del asistente y los diagnósticos, Google (medición y publicidad), Cal.com (agenda) y herramientas de automatización para avisarnos de nuevos contactos. Les enviamos solo lo necesario para esa función.</p>
 
-      <h2 class="h-3" style="margin-top:28px">8. Tus derechos (Ley 25.326)</h2>
-      <p class="muted">Como titular de los datos tenés derecho a <b>acceder, rectificar, actualizar y suprimir</b> tu información personal. Para ejercerlos, escribinos a <a href="mailto:ventas@infouno.com.ar">ventas@infouno.com.ar</a>. La <b>Agencia de Acceso a la Información Pública (AAIP)</b>, órgano de control de la Ley N° 25.326, atiende las denuncias y reclamos vinculados al incumplimiento de las normas sobre protección de datos personales.</p>
+      <h2>8. Tus derechos (Ley 25.326)</h2>
+      <p>Como titular de los datos tenés derecho a <b>acceder, rectificar, actualizar y suprimir</b> tu información personal. Para ejercerlos, escribinos a <a href="mailto:ventas@infouno.com.ar">ventas@infouno.com.ar</a>. La <b>Agencia de Acceso a la Información Pública (AAIP)</b>, órgano de control de la Ley N° 25.326, atiende las denuncias y reclamos vinculados al incumplimiento de las normas sobre protección de datos personales.</p>
 
-      <h2 class="h-3" style="margin-top:28px">9. Cambios en esta política</h2>
-      <p class="muted">Podemos actualizar esta política para reflejar cambios legales o de nuestros servicios. La versión vigente estará siempre publicada en esta página.</p>
+      <h2>9. Cambios en esta política</h2>
+      <p>Podemos actualizar esta política para reflejar cambios legales o de nuestros servicios. La versión vigente estará siempre publicada en esta página.</p>
 
-      <p class="muted" style="margin-top:28px;font-size:.85rem;opacity:.7">Última actualización: octubre de 2026.</p>
+      <p class="ldoc__date">Última actualización: octubre de 2026.</p>
 
-      <div style="margin-top:28px">
-        <a class="btn btn--ghost" href="contacto.html">← Volver a Contacto</a>
+      <div class="ldoc__back">
+        <a class="btn btn--orange" href="contacto.html">Volver a Contacto <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
 </section>
+</main>
 
-<footer class="footer">
+<!-- @footer -->
+<footer class="foot">
   <div class="wrap">
-    <div class="footer__bottom">
-      <span>© <span data-year>2026</span> Infouno.ia · infouno.com.ar — Todos los derechos reservados. · <a href="privacidad.html" style="color:inherit;text-decoration:underline">Privacidad</a></span>
-      <span>Hecho en Argentina 🇦🇷 con tecnología de IA de última generación.</span>
+    <div>
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt="Infouno" width="26" height="26" loading="lazy"><span>infouno<span class="brand__ia">.ia</span></span></a>
+      <div>© <span data-year>2026</span> Infouno.ia, todos los derechos reservados.</div>
+      <div class="foot__wa">WhatsApp: <a data-wa="Hola Infouno 👋 Quiero hacer una consulta.">+54 9 11 5939-7079</a></div>
     </div>
+    <nav aria-label="Pie">
+      <a href="index.html#servicios">Servicios</a>
+      <a href="index.html#casos">Casos</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="calculadora-roi.html">Calculadora ROI</a>
+      <a href="privacidad.html">Política de privacidad</a>
+    </nav>
   </div>
 </footer>
+<!-- @/footer -->
 
 <a class="wa-float" data-wa="Hola Infouno 👋 Quiero más información.">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.82 2.42a8.2 8.2 0 0 1 2.42 5.82c0 4.54-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.25 8.25-8.25Zm-4.5 4.3c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.62s1.13 3.04 1.29 3.25c.16.21 2.21 3.38 5.42 4.62.76.29 1.35.46 1.81.6.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/></svg>
   <span>Escribinos</span>
 </a>
 
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=20261212c" defer></script>
 </body>
 </html>

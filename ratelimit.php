@@ -26,9 +26,22 @@ function infouno_client_ip($trustForwarded = false) {
   return filter_var($ra, FILTER_VALIDATE_IP) ? $ra : '0.0.0.0';
 }
 
+/**
+ * Limpieza barata de un directorio de contadores: 1 de cada 100 requests borra los archivos
+ * con más de $maxAge segundos sin tocar. Sin esto crecen para siempre (un archivo por IP).
+ */
+function infouno_gc_dir($dir, $maxAge = 172800) {
+  if (mt_rand(1, 100) !== 1) return;
+  $limit = time() - $maxAge;
+  foreach ((array) @glob($dir . '/*') as $f) {
+    if (is_file($f) && @filemtime($f) < $limit) @unlink($f);
+  }
+}
+
 function infouno_rate_dir() {
   $dir = sys_get_temp_dir() . '/infouno_rate';
   if (!is_dir($dir)) @mkdir($dir, 0700, true);
+  infouno_gc_dir($dir);
   return $dir;
 }
 

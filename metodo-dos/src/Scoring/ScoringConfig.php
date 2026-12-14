@@ -16,6 +16,29 @@ final class ScoringConfig
     /** Semanas laborales al año (descuenta vacaciones/feriados). */
     public const WEEKS_PER_YEAR = 48;
 
+    /** Puntaje máximo de cada pregunta del wizard (todas las opciones van de 0 a 4). */
+    public const QUESTION_MAX = 4;
+
+    /**
+     * Preguntas del wizard. El navegador manda solo la opción elegida; el puntaje se resuelve
+     * acá, así nadie puede inventarse un IOI®. 'allowed' = opciones válidas (el value del radio
+     * es su puntaje de oportunidad). 'critical' = entra al ranking de puntos críticos
+     * (se excluye la fase D: describe al comprador, no a la operación).
+     */
+    public const QUESTIONS = [
+        'a2' => ['phase' => 'A', 'critical' => true,  'label' => 'Tareas repetitivas frecuentes',        'allowed' => [0, 1, 3, 4]],
+        'a3' => ['phase' => 'A', 'critical' => true,  'label' => 'Errores y reprocesos',                  'allowed' => [0, 2, 4]],
+        'b1' => ['phase' => 'B', 'critical' => true,  'label' => 'Volumen de consultas sin sistematizar', 'allowed' => [1, 2, 3, 4]],
+        'b2' => ['phase' => 'B', 'critical' => true,  'label' => 'Escala del equipo sin automatizar',     'allowed' => [1, 2, 3, 4]],
+        'b3' => ['phase' => 'B', 'critical' => true,  'label' => 'Base de clientes sin CRM',              'allowed' => [1, 2, 3, 4]],
+        'c1' => ['phase' => 'C', 'critical' => true,  'label' => 'Uso de CRM',                            'allowed' => [0, 1, 3, 4]],
+        'c2' => ['phase' => 'C', 'critical' => true,  'label' => 'Automatización de canales',             'allowed' => [0, 1, 3, 4]],
+        'c3' => ['phase' => 'C', 'critical' => true,  'label' => 'Procesos internos manuales',            'allowed' => [0, 1, 3, 4]],
+        'd1' => ['phase' => 'D', 'critical' => false, 'label' => 'Urgencia del cambio',                   'allowed' => [0, 2, 3, 4]],
+        'd2' => ['phase' => 'D', 'critical' => false, 'label' => 'Poder de decisión',                     'allowed' => [1, 2, 3, 4]],
+        'd3' => ['phase' => 'D', 'critical' => false, 'label' => 'Disposición a agendar',                 'allowed' => [0, 2, 3, 4]],
+    ];
+
     /** Rangos de veredicto, inclusivos, ordenados de mayor a menor. */
     public const VERDICT_RANGES = [
         ['min' => 90, 'max' => 100, 'titulo' => 'Transformación Inmediata',

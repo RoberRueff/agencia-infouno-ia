@@ -65,6 +65,10 @@ function exigir_login(): array
  */
 const LOGIN_MAX_INTENTOS = 5;
 const LOGIN_VENTANA_MINUTOS = 15;
+// Tope por email desde TODAS las IPs (fuerza bruta distribuida). Alto a propósito: el bloqueo
+// "chico" (5 intentos) es por email + IP, así que un tercero no puede dejar afuera a un cliente
+// real fallando desde su propia IP; para bloquear el email entero necesita cientos de intentos.
+const LOGIN_MAX_POR_EMAIL = 25;
 
 // Hash bcrypt fijo y válido usado solo para gastar el mismo tiempo de CPU que
 // un password_verify real cuando el email no existe (anti-enumeración por
@@ -80,7 +84,7 @@ function login_bloqueado(string $identificador): bool
     return $row && $row['bloqueado_hasta'] !== null && strtotime($row['bloqueado_hasta']) > time();
 }
 
-function registrar_intento_fallido(string $identificador): void
+function registrar_intento_fallido(string $identificador, int $maxIntentos = LOGIN_MAX_INTENTOS): void
 {
     $pdo = db();
     $stmt = $pdo->prepare('SELECT intentos, ultimo_intento FROM intentos_login WHERE identificador = ?');
@@ -90,7 +94,7 @@ function registrar_intento_fallido(string $identificador): void
     $ahora = time();
     $ventanaVigente = $row && strtotime($row['ultimo_intento']) > $ahora - (LOGIN_VENTANA_MINUTOS * 60);
     $intentos = $ventanaVigente ? ((int) $row['intentos'] + 1) : 1;
-    $bloqueadoHasta = $intentos >= LOGIN_MAX_INTENTOS ? date('Y-m-d H:i:s', $ahora + LOGIN_VENTANA_MINUTOS * 60) : null;
+    $bloqueadoHasta = $intentos >= $maxIntentos ? date('Y-m-d H:i:s', $ahora + LOGIN_VENTANA_MINUTOS * 60) : null;
 
     $upd = $pdo->prepare('
         INSERT INTO intentos_login (identificador, intentos, ultimo_intento, bloqueado_hasta)
@@ -106,10 +110,48 @@ function limpiar_intentos(string $identificador): void
     $pdo->prepare('DELETE FROM intentos_login WHERE identificador = ?')->execute([$identificador]);
 }
 
+/**
+ * Identificadores de bloqueo de un login: [identificador => tope de intentos].
+ * El estricto es por email + IP; el de red de seguridad, solo por email (ver LOGIN_MAX_POR_EMAIL).
+ */
+function login_identificadores(string $ambito, string $email): array
+{
+    $email = mb_strtolower(trim($email));
+    $ip = $_SERVER['REMOTE_ADDR'] ?? 'desconocida';
+    return [
+        $ambito . ':' . $email . '|' . $ip => LOGIN_MAX_INTENTOS,
+        $ambito . ':' . $email             => LOGIN_MAX_POR_EMAIL,
+    ];
+}
+
+function login_bloqueado_alguno(array $ids): bool
+{
+    foreach (array_keys($ids) as $id) {
+        if (login_bloqueado($id)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function registrar_fallos(array $ids): void
+{
+    foreach ($ids as $id => $max) {
+        registrar_intento_fallido($id, $max);
+    }
+}
+
+function limpiar_intentos_de(array $ids): void
+{
+    foreach (array_keys($ids) as $id) {
+        limpiar_intentos($id);
+    }
+}
+
 function intentar_login(string $email, string $password): bool
 {
-    $identificador = 'cliente:' . mb_strtolower($email);
-    if (login_bloqueado($identificador)) {
+    $ids = login_identificadores('cliente', $email);
+    if (login_bloqueado_alguno($ids)) {
         return false;
     }
 
@@ -123,16 +165,16 @@ function intentar_login(string $email, string $password): bool
         // dummy para que el tiempo de respuesta sea indistinguible del de un
         // email que sí existe (evita enumeración por timing).
         password_verify($password, HASH_DUMMY_TIMING);
-        registrar_intento_fallido($identificador);
+        registrar_fallos($ids);
         return false;
     }
 
     if (!password_verify($password, $row['password_hash']) || $row['estado_cuenta'] === 'cancelado') {
-        registrar_intento_fallido($identificador);
+        registrar_fallos($ids);
         return false;
     }
 
-    limpiar_intentos($identificador);
+    limpiar_intentos_de($ids);
     iniciar_sesion_segura();
     session_regenerate_id(true);
     $_SESSION['cliente'] = [

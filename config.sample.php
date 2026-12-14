@@ -20,6 +20,7 @@ return [
 
   // --- Notificación por email de cada lead nuevo ---
   'notify_email' => 'ventas@infouno.com.ar',     // a dónde llegan los avisos
+  'report_email' => 'info@infouno.com.ar',      // copia de los informes de diagnóstico (Método UNO/DOS)
   'from_email'   => 'no-reply@infouno.com.ar',   // remitente (mejor un buzón de tu dominio)
 
   // --- Motor de IA (LLM) — COMPARTIDO por el bot (chat.php), Método UNO y Método DOS ---
@@ -43,6 +44,9 @@ return [
   'rate_per_min'      => 15,     // máx. requests por IP por minuto
   'rate_per_hour'     => 60,     // máx. requests por IP por hora
   'rate_daily_global' => 1500,   // techo total de llamadas al LLM por día (salvavidas del presupuesto)
+  // Tope diario global de emails de aviso de lead (anti email-bombing). Pasado el tope el lead se guarda igual,
+  // solo se omite el email. Default 300.
+  'notify_daily_global' => 300,
   // false (default seguro): usa REMOTE_ADDR. Poné true SOLO si estás detrás de un proxy de
   // confianza que setea X-Forwarded-For (ej. Cloudflare); si no, sería spoofeable.
   'trust_forwarded'   => false,

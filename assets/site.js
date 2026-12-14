@@ -16,7 +16,7 @@ window.INFOUNO = {
   // crees la propiedad GA4. Sin consentimiento del usuario NO se carga ni se setean cookies.
   ga4: "G-54V1PR8K7V",
   // ID de Google Ads: vacío a propósito (evita un segundo gtag("config") duplicado).
-  ads: "", // el tag de Ads (gtag.js + config) ya va inline en el <head> de cada página
+  ads: "", // el tag de Ads lo carga infounoLoadGoogle() (assets/gtag-init.js) solo tras aceptar las cookies
   // Etiqueta de la conversión de Ads por clic en WhatsApp (AW-ID/ETIQUETA). Vacío = no dispara.
   adsWhatsapp: "AW-18453126520/g89cCN2A7p0dEPi6kd9E",
 };
@@ -457,7 +457,7 @@ function initBot() {
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
 
-  // Consent Mode v2: el "default: denied" se declara inline en el <head> de cada página,
+  // Consent Mode v2: el "default: denied" se declara en assets/gtag-init.js (<head> de cada página),
   // ANTES de cualquier tag de Google (acá llegaría tarde).
 
   function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -482,6 +482,7 @@ function initBot() {
       ad_personalization: 'granted', analytics_storage: 'granted'
     });
     loadGA();
+    if (window.infounoLoadGoogle) window.infounoLoadGoogle();   // GTM + Google Ads: solo con consentimiento
   }
 
   function decide(v) { remember(v); if (v === 'granted') grant(); hideBanner(); }
@@ -500,7 +501,7 @@ function initBot() {
     banner.className = 'consent'; banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', 'Aviso de cookies');
     banner.innerHTML =
-      '<p class="consent__txt">Usamos cookies de medición (Google Analytics) para entender cómo se usa el sitio y mejorarlo. Son opcionales. Más info en nuestra <a href="/privacidad.html">política de privacidad</a> (Ley 25.326).</p>'
+      '<p class="consent__txt">Usamos cookies de medición y publicidad (Google Analytics y Google Ads) para entender cómo se usa el sitio y mejorarlo. Son opcionales. Más info en nuestra <a href="/privacidad.html">política de privacidad</a> (Ley 25.326).</p>'
       + '<div class="consent__row">'
       + '<button type="button" class="btn btn--ghost consent__btn" data-consent="denied">Rechazar</button>'
       + '<button type="button" class="btn btn--primary consent__btn" data-consent="granted">Aceptar</button>'

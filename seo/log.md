@@ -4,6 +4,23 @@ Registro de lo implementado y lo pendiente. Espejo operativo de la Fase 1.5/1.6 
 
 ---
 
+## ✅ Copy sin promesa de WordPress (2026-12-12)
+
+- **`index.html`**: `meta description` ya no dice "estabilidad de WordPress" (el sitio es HTML estático); queda alineada con `og:description`.
+- **`servicios.html`**: la bajada del hero deja de decir "Sitio en WordPress"; la FAQ "¿Trabajan con WordPress?" se actualizó después (ver abajo).
+- `ai-kb/kb_infouno.md` (lo que le dice el bot a los clientes) también se reescribió sin WordPress + MySQL (2026-12-12).
+- **WordPress descartado por el momento:** la FAQ "¿Trabajan con WordPress?" de `servicios.html` (visible y `FAQPage` JSON-LD, texto espejo) ahora responde que por el momento no, y se quitó "WordPress es una de nuestras capacidades" de la card de Desarrollo Web. La pregunta se mantiene (tiene intención de búsqueda). Docs `ai/` alineados.
+
+---
+
+## ✅ URLs limpias de los diagnósticos + footer común (2026-12-12)
+
+- **`/metodo-uno/` y `/metodo-dos/`** son ahora las URLs públicas (antes `/metodo-uno/public/metodo-uno-nivel1.html`). El `.htaccess` redirige (301) la larga vieja a la limpia. `canonical`, `og:url`, `sitemap.xml` y el enlace del home apuntan a la limpia.
+- **Footer común** (`partials/footer.html`): suma el enlace a **Nosotros** (antes solo lo tenía el footer de contacto) → mejor enlazado interno.
+- Google Consent Mode/GTM/gtag pasaron a `assets/gtag-init.js` (misma lógica, un solo archivo); sin cambios en `title`/`description`/H1.
+
+---
+
 ## ✅ Sprint 1 — Cimientos técnicos + on-page base (2026-06-17)
 
 - **`robots.txt`** (raíz): permite páginas públicas, bloquea backend (`chat.php`, `lead.php`, `db_lead.php`, `config*.php`) e internos (`/ai/`, `/ai-kb/`, `/db/`, `/sin-publicar/`), referencia el sitemap.
@@ -42,6 +59,15 @@ Registro de lo implementado y lo pendiente. Espejo operativo de la Fase 1.5/1.6 
 - Pendiente de verificar en prod: banner, Aceptar/Rechazar y que las conversiones de Ads sigan registrándose con consentimiento.
 
 ---
+
+## 🔄 Rediseño de la home (2026-12-11)
+
+- **H1 nuevo:** "Tu web contesta. Tu WhatsApp también." (antes: "Tu web y tu WhatsApp vendiendo por vos…"). `<head>` de SEO sin cambios (title, description, canonical, OG, JSON-LD).
+- **Estructura:** hero → casos de éxito (Balanzas SIP, Tresxtresd, Ichinen Dojo, con fotos lazy) → servicios → cómo trabajamos (enlace al diagnóstico Método UNO) → CTA → footer mínimo.
+- **Sale de la home:** dolores, calculadora ROI (sigue en `calculadora-roi.html`), franja de cifras y footer de 4 columnas → la home **ya no enlaza** a `nosotros.html` ni `calculadora-roi.html`. Vigilar en Search Console.
+- Fuente Inter (se deja de cargar Space Grotesk + Manrope en la home) + `assets/home.css`.
+- **`contacto.html`** pasa al mismo diseño (header/footer de la home). `<head>` SEO sin cambios; H1 igual en contenido. El footer de contacto enlaza `nosotros.html` y `calculadora-roi.html`.
+- **`nosotros.html`** pasa al mismo diseño (mismo contenido y H1). **Método UNO/DOS:** solo cambia paleta (navy + naranja) y fuente (Inter) en sus estilos inline; wizard, header con progreso y `<head>` sin cambios. Los acentos llevan `!important` porque el panel Tweaks de `site.js` los pisa en línea. Además se corrige un desborde horizontal en celular que ya existía (glows + header del wizard).
 
 ## ⏳ Pendiente
 

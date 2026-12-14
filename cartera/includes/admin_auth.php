@@ -115,12 +115,16 @@ function revalidar_admin_sesion(PDO $pdo, int $id): array
  * real de config): la password verifica contra el hash de emergencia y, si hay
  * 2FA de emergencia, el código pasa. $totpSecret vacío => sin 2FA de emergencia.
  */
-function _admin_break_glass_ok(string $password, string $codigo2fa, string $hash, string $totpSecret): bool
+function _admin_break_glass_ok(string $password, string $codigo2fa, string $hash, string $totpSecret, bool $exigir2fa = false): bool
 {
     if ($hash === '' || !password_verify($password, $hash)) {
         return false;
     }
-    return $totpSecret === '' || totp_verificar($totpSecret, $codigo2fa);
+    if ($totpSecret === '') {
+        // Sin secreto 2FA solo se permite mientras no exista ningún dueño nombrado (bootstrap).
+        return !$exigir2fa;
+    }
+    return totp_verificar($totpSecret, $codigo2fa);
 }
 
 /** Setea la sesión admin (usuario nombrado con $id int, o break-glass con null). */
@@ -139,13 +143,13 @@ function _admin_iniciar_sesion(?int $id, string $nombre, string $rol, bool $brea
  * Login del panel admin. Primero el camino de usuario nombrado (usuarios_admin
  * por email); si no autentica, cae al break-glass del config. Cada intento corre
  * exactamente un password_verify del camino usuario (real o dummy) para que el
- * tiempo no delate si el email existe. Bloqueo por email.
+ * tiempo no delate si el email existe. Bloqueo por email + IP (y red de seguridad por email).
  */
 function intentar_login_admin(string $email, string $password, string $codigo2fa = ''): bool
 {
     $emailNorm = mb_strtolower(trim($email));
-    $identificador = 'admin:' . $emailNorm;
-    if (login_bloqueado($identificador)) {
+    $ids = login_identificadores('admin', $emailNorm);
+    if (login_bloqueado_alguno($ids)) {
         return false;
     }
 
@@ -158,7 +162,7 @@ function intentar_login_admin(string $email, string $password, string $codigo2fa
     // password_verify siempre (real o dummy) para timing constante (anti-enumeración).
     $passUsuarioOk = password_verify($password, $usuarioActivo ? $u['password_hash'] : HASH_DUMMY_TIMING);
     if ($usuarioActivo && $passUsuarioOk && (empty($u['totp_secret']) || totp_verificar($u['totp_secret'], $codigo2fa))) {
-        limpiar_intentos($identificador);
+        limpiar_intentos_de($ids);
         _admin_iniciar_sesion((int) $u['id'], $u['nombre'], $u['rol'], false);
         return true;
     }
@@ -173,8 +177,10 @@ function intentar_login_admin(string $email, string $password, string $codigo2fa
     // --- Camino break-glass (config), con su propio guard de fuerza bruta ---
     if (!login_bloqueado($bgId)) {
         $cfg = app_config()['app'];
-        if (_admin_break_glass_ok($password, $codigo2fa, $cfg['admin_password_hash'] ?? '', trim($cfg['admin_totp_secret'] ?? ''))) {
-            limpiar_intentos($identificador);
+        // Con dueños nombrados ya creados, el break-glass exige 2FA (admin_totp_secret en config).
+        $exigir2fa = contar_duenos_activos($pdo) > 0;
+        if (_admin_break_glass_ok($password, $codigo2fa, $cfg['admin_password_hash'] ?? '', trim($cfg['admin_totp_secret'] ?? ''), $exigir2fa)) {
+            limpiar_intentos_de($ids);
             limpiar_intentos($bgId);
             _admin_iniciar_sesion(null, '(break-glass)', 'dueno', true);
             return true;
@@ -182,7 +188,7 @@ function intentar_login_admin(string $email, string $password, string $codigo2fa
         registrar_intento_fallido($bgId);
     }
 
-    registrar_intento_fallido($identificador);
+    registrar_fallos($ids);
     return false;
 }
 

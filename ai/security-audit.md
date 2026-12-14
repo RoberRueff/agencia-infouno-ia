@@ -97,13 +97,13 @@ No había HSTS/CSP/X-Frame-Options/X-Content-Type-Options/Referrer-Policy.
 | 5 | L4 — SPF/DKIM/DMARC del dominio | ⏳ pendiente (DNS) |
 | 6 | L2/L3 — server_tokens off + forzar HTTPS/HSTS | ✅ verificado en prod (2026-10-07) |
 | 7 | Consent Mode v2 antes de los tags de Google + política de privacidad (cookies/terceros) | ✅ hecho en código; **verificar banner en navegador tras deploy** |
-| 8 | Topes de entrada (`infouno_read_json`/`infouno_clamp`) en chat, lead y diagnósticos + `infouno_dos_clean` (IOI®) + `CONNECTTIMEOUT` | ✅ hecho y probado en local |
+| 8 | Topes de entrada (`infouno_read_json`/`infouno_clamp`) en chat, lead y diagnósticos + `CONNECTTIMEOUT` (el `infouno_dos_clean` del IOI® se reemplazó por el punto 13) | ✅ hecho y probado en local |
 | 9 | `.htaccess`: deny de includes/internos/`.bak`, `www`→apex, caché | ✅ probado contra Apache local; **verificar en prod tras deploy** |
-| 10 | Webhook WhatsApp (cartera): rechazar `app_secret`/`verify_token` vacío o placeholder | ⏳ pendiente |
-| 11 | CSP en enforce (hoy Report-Only sin `report-uri`; requiere sacar scripts inline) | ⏳ pendiente |
-| 12 | Cartera: cookie `path` propio / subdominio, límite por IP en login de clientes, `noindex` en admin | ⏳ pendiente |
-| 13 | IOI®: calcular puntos en el server a partir de las respuestas | ⏳ pendiente (hoy acotado, no blindado) |
-| 14 | Tope global diario agotable por rotación de IP (chat 1.500 / lead 5.000) → Turnstile o Cloudflare | ⏳ pendiente |
+| 10 | Webhook WhatsApp (cartera): rechazar `app_secret`/`verify_token` vacío o placeholder | ✅ hecho (2026-12-12): responde 503 y loguea si falta alguno real |
+| 11 | CSP en enforce | 🟡 scripts inline sacados (`assets/gtag-init.js`, `metodo-*/public/*.js`) y `report-uri /csp-report.php` activo; **sigue Report-Only**: mirar el log unos días y pasar a enforce (ver 2026-12-12) |
+| 12 | Cartera: cookie `path` propio / subdominio, límite por IP en login de clientes, `noindex` en admin | 🟡 login: bloqueo por email + IP (hecho, 2026-12-12); falta cookie `path`/subdominio y `noindex` en admin |
+| 13 | IOI®: calcular puntos en el server a partir de las respuestas | ✅ hecho (2026-12-12): `IOIEngine::fromAnswers()` + `ScoringConfig::QUESTIONS` |
+| 14 | Tope global diario agotable por rotación de IP (chat 1.500 / lead 5.000) → Turnstile o Cloudflare | 🟡 `lead.php` ya no pierde el lead (sale por email con tope propio de 300/día); falta Turnstile/Cloudflare |
 
 > **Nota de deploy:** `.htaccess` va a `public_html`. `db_lead.php` (fix M1) hay que **subirlo**
 > a DonWeb para que tome efecto. Verificar headers con `curl -I` post-deploy.
@@ -112,7 +112,7 @@ No había HSTS/CSP/X-Frame-Options/X-Content-Type-Options/Referrer-Policy.
 
 ## Actualización 2026-10-07 — Consent Mode y carga de fuentes
 
-- **Consent Mode v2:** el `gtag('consent','default',{...denied})` va inline en el `<head>` de TODAS las páginas (incluidos Método UNO/DOS), antes de cualquier tag de Google. Google Ads (`INFOUNO.ads`) y GA4 se cargan solo tras aceptar el banner (`site.js`). Se quitó el `gtag.js` de AW incondicional. GTM (GTM-WWBJW7F) se eliminó del home: el contenedor publicado no tenía ningún tag (verificado en gtm.js).
+- **Consent Mode v2:** el `gtag('consent','default',{...denied})` va en el `<head>` de TODAS las páginas (incluidos Método UNO/DOS), antes de cualquier tag de Google (ver la actualización 2026-12-12 (2): hoy vive en `assets/gtag-init.js`). Google Ads (`INFOUNO.ads`) y GA4 se cargan solo tras aceptar el banner (`site.js`). Se quitó el `gtag.js` de AW incondicional. GTM (GTM-WWBJW7F) se eliminó del home: el contenedor publicado no tenía ningún tag (verificado en gtm.js).
 - **Privacidad:** `privacidad.html` suma secciones de cookies/medición y terceros (proveedor de IA, Google, Cal.com).
 - **Rendimiento:** se quitó el `@import` de Google Fonts de `styles.css` (cadena bloqueante) → `preconnect` + `<link>` en el `<head>`; `site.js` con `defer`.
 
@@ -122,3 +122,30 @@ No había HSTS/CSP/X-Frame-Options/X-Content-Type-Options/Referrer-Policy.
 - **Método DOS®:** `infouno_dos_clean()` fuerza la forma y los rangos del input del motor IOI® (puntos 0–`max`, `max` ≤ 10, horas 0–168). El IOI® ya no puede salir de 0–100 ni lanzar excepciones antes de guardar el lead. Limitación conocida: el puntaje sigue calculándose con valores del cliente (ver nota `ponytail:` en el código).
 - **Timeouts:** `CURLOPT_CONNECTTIMEOUT` en las llamadas al LLM (5 s) y al webhook de Make (2 s).
 - **.htaccess:** deniega `db_lead.php`, `ratelimit.php`, `*.md|sql|bak*|log|ini|sh` y los directorios `ai-kb/ ai/ db/ docs/ seo/ sin-publicar/` (robots.txt no protege nada); redirige `www` → apex (301); caché de 1 día para JS/CSS y 7 días para PNG/SVG. Probado contra Apache local.
+
+## Actualización 2026-12-12 — Hallazgos de la auditoría del repo
+
+- **Leads (`db_lead.php`):** el aviso por email y la alerta VIP se "reclaman" con un `UPDATE … WHERE lead_notified = 0` atómico (dos requests en paralelo ya no duplican avisos); si el envío falla se libera la marca y el siguiente paso lo reintenta. El mapeo `web` ya no toma "no tengo web" como "tiene web" (falso VIP). La parte pura (`infouno_lead_prepare`) tiene tests en `tests/LeadTest.php`.
+- **Tope global agotado:** `lead.php` manda el lead por email (`infouno_save_lead(..., $mailOnly = true)`) con su propio tope (bucket `leadmail`, 5/min, 30/h, 300/día) en vez de descartarlo.
+- **Archivos de rate-limit:** `infouno_gc_dir()` borra los contadores y candados con más de 2 días (1 de cada 100 requests).
+- **LLM:** una sola llamada (`llm.php`: `infouno_llm` / `infouno_llm_text`) para el bot y los dos diagnósticos. Siempre loguea el motivo del fallo.
+- **IOI®:** el navegador manda solo las respuestas (`answers`); el server resuelve el puntaje. Una opción inexistente devuelve 400.
+- **CSP:** sin scripts inline en ninguna página; `report-uri /csp-report.php` (log del server, con rate-limit). Sigue en Report-Only a propósito: el contenedor GTM puede cargar cosas que acá no vemos. **Para pasar a enforce:** revisar el log unos días, agregar al `.htaccess` lo legítimo que aparezca y cambiar `Content-Security-Policy-Report-Only` por `Content-Security-Policy`.
+- **Cartera:** el bloqueo de login es por email + IP (5 intentos) más una red de seguridad por email (25 desde cualquier IP); un tercero ya no deja afuera a un cliente fallando desde su IP. El acceso de emergencia (break-glass) exige 2FA (`admin_totp_secret`) apenas existe un dueño nombrado; sin dueños nombrados sigue funcionando sin 2FA para poder arrancar.
+
+## Actualización 2026-12-12 (2) — Google solo tras aceptar las cookies
+
+- **Antes:** GTM y gtag (Ads) se cargaban siempre, y el `<noscript><iframe>` de GTM también; "Rechazar" no evitaba requests a Google, y la documentación decía lo contrario.
+- **Ahora:** `assets/gtag-init.js` solo declara el consentimiento por defecto (todo denegado). `site.js` llama a `infounoLoadGoogle()` (GTM + Ads) únicamente al aceptar el banner o si ya había aceptado. Se quitó el `<noscript>` de GTM de las 10 páginas (sin JS no se puede pedir consentimiento). El texto del banner ahora nombra Google Analytics **y Google Ads**, igual que `privacidad.html`.
+- **Verificado en navegador (local):** sin decisión solo sale `fonts.googleapis.com`; con "Rechazar" no se carga ningún script ni request de Google; con "Aceptar" se cargan GTM, gtag y Ads.
+- **Costo:** quien rechaza o no responde ya no cuenta en GA4 ni en las conversiones de Ads.
+- **Hallazgo abierto:** con "Aceptar", el sitio envía el `page_view` a **dos propiedades de GA4** (`G-54V1PR8K7V`, de `site.js`, y `G-LVYB13N4RQ`, que sale del contenedor GTM). Hay que decidir cuál es la oficial y quitar la otra (en GTM o en `INFOUNO.ga4`).
+
+## Actualización 2026-12-12 (3) — Email-bombing por leads falsos
+
+- **Problema:** `lead.php` aceptaba el `source` que mandara el cliente y el formulario avisaba siempre; con `session_id` nuevos cada request disparaba un email (hasta 30/min por IP y 5000/día).
+- **`source` fijado en el servidor:** `lead.php` solo admite `form` o `bot`; cualquier otro valor se pisa a `bot` (ya no se puede falsear `bot-ia`, `metodo-dos`, etc. en la base).
+- **Formulario:** no trae teléfono ni email (coordina por WhatsApp), así que no se exige contacto; sí se exige **nombre** para avisar. Un POST vacío no genera email.
+- **Tope de avisos (`infouno_notify_budget`):** 10/min y 40/h por IP, y un tope global diario `notify_daily_global` (default 300, configurable en `config.php`). Pasado el tope **el lead se guarda igual** en la base y solo se omite el email (queda una línea en el log del server). Aplica también al camino sin base de datos.
+- **Costo:** durante un ataque, un lead legítimo puede quedar sin email (sigue en `wp_infouno_leads`). Revisar el log por `aviso de lead omitido por tope`.
+- Tests: `tests/LeadTest.php` (formulario con nombre avisa; vacío o solo mensaje, no).

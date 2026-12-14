@@ -56,7 +56,7 @@ Sin framework ni build. Aserciones en PHP plano:
 
 ```bash
 php metodo-dos/tests/IOIEngineTest.php
-# → 28 corridos, 0 fallos
+# → 39 corridos, 0 fallos
 ```
 
 Si no tenés PHP local pero sí Docker:
@@ -80,7 +80,7 @@ No hay build, ni `npm install`, ni proceso aparte que mantener.
 ```bash
 # desde la raíz del proyecto, con un config.php válido
 php -S localhost:8000
-# y abrir http://localhost:8000/metodo-dos/public/metodo-dos-nivel2.html
+# y abrir http://localhost:8000/metodo-dos/public/metodo-dos-nivel2.html  (en producción: /metodo-dos/, ver .htaccess)
 ```
 
 Sin PHP, el formulario se muestra pero el envío del diagnóstico no responde.
@@ -89,7 +89,7 @@ Sin PHP, el formulario se muestra pero el envío del diagnóstico no responde.
 
 | Archivo | Propósito |
 |---|---|
-| `public/metodo-dos-nivel2.html` | Wizard de 4 fases + JS inline. Postea a `diagnostico2.php`. |
+| `public/metodo-dos-nivel2.html` | Wizard de 4 fases (su JS vive en `metodo-dos-nivel2.js`). Manda solo las respuestas (`answers`); el puntaje lo resuelve `IOIEngine::fromAnswers()` con `ScoringConfig::QUESTIONS`. Postea a `diagnostico2.php`. |
 | `public/diagnostico2.php` | Endpoint: rate-limit, IOI® determinístico, persiste el lead y pide el narrativo al LLM. |
 | `src/Scoring/IOIEngine.php` | Motor IOI® (lógica pura, testeable). |
 | `src/Scoring/ScoringConfig.php` | Configuración tuneable: pesos, valor/hora, semanas, rangos. |

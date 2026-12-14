@@ -1,6 +1,6 @@
 # Análisis del Proyecto — Estado Actual vs Objetivo
 
-> Documento de análisis técnico. Contrasta lo que la documentación de `ai/` describe como **arquitectura objetivo** con lo que el repositorio **realmente implementa hoy**. Fecha de análisis: 2026-06-17.
+> Documento de análisis técnico. Contrasta lo que la documentación de `ai/` describe como **arquitectura objetivo** con lo que el repositorio **realmente implementa hoy**. Fecha de análisis: 2026-06-17 (estado actualizado el 2026-12-12: ver Fase 1.7).
 
 ---
 
@@ -16,25 +16,32 @@ Los documentos `architecture.md`, `taxonomy.md`, `rules.md`, `guardrails.md` y `
 
 ```text
 agencia-infouno-ia/                 (raíz = solo lo que se publica/opera)
-├── index.html              Home: hero, dolores, calculadora, servicios, bot "Uno", confianza, CTA
+├── index.html              Home: header, hero, casos de éxito (fotos), servicios, cómo trabajamos (Método UNO), CTA, footer + bot "Uno"
 ├── soluciones-ia.html      Página de soluciones de IA
 ├── calculadora-roi.html    Landing de la calculadora de ROI (imán de tráfico SEO)
 ├── servicios.html          Servicios
 ├── casos.html              Casos de éxito
 ├── nosotros.html           Nosotros
-├── contacto.html           Formulario de contacto → WhatsApp + lead.php
+├── contacto.html           Contacto (rediseño navy + naranja): canales + formulario → WhatsApp + lead.php
 ├── privacidad.html         Política de privacidad (Ley 25.326)
 ├── chat.php                Proxy del bot "Uno" al LLM compatible con OpenAI (OpenAI/Gemini según api_base; function calling, fallback al guion)
 ├── lead.php                Receptor de leads (formulario + bot) → delega en db_lead.php
 ├── db_lead.php             Persistencia compartida: sanitización + validación + scoring/VIP + upsert + email
-├── ratelimit.php           Rate-limit anti-abuso (file-based) para chat.php/lead.php + anti-spam (honeypot)
+├── ratelimit.php           Rate-limit anti-abuso (file-based) para chat.php/lead.php/diagnósticos + anti-spam (honeypot) + limpieza de contadores
+├── llm.php                 Única llamada al LLM (chat.php + Método UNO + Método DOS)
+├── csp-report.php          Receptor de reportes de la CSP (Report-Only)
+├── partials/ · scripts/    header/footer comunes + sync-site.php (propaga partes comunes y versiona ?v= de CSS/JS)
+├── tests/LeadTest.php      Tests de la parte pura de leads
 ├── config.php              Credenciales MySQL + OpenAI + emails (NO se versiona)
 ├── config.sample.php       Plantilla versionada de config.php (sin credenciales)
 ├── robots.txt              Reglas de rastreo + referencia al sitemap (SEO)
-├── sitemap.xml             Mapa de las 9 URLs públicas (8 páginas + landing Método UNO) para Search Console (SEO)
+├── sitemap.xml             Mapa de las 10 URLs públicas (8 páginas + `/metodo-uno/` y `/metodo-dos/`) para Search Console (SEO)
 ├── assets/
+│   ├── gtag-init.js        Consent Mode v2 + GTM + gtag/Ads (una sola copia; sin scripts inline)
 │   ├── site.js             TODA la lógica frontend: WhatsApp, calculadora, bot "Uno", agenda, leads, Tweaks
 │   ├── styles.css          Estilos (temas dark/light, acentos, tipografías)
+│   ├── home.css            Estilos del rediseño, home + contacto + nosotros (navy + naranja, Inter; pisa tokens de styles.css/Tweaks)
+│   ├── casos/              Fotos de los casos de la home (SIP, Tresxtresd, Ichinen Dojo)
 │   └── logo.png
 ├── ai-kb/
 │   └── kb_infouno.md       Base de conocimiento del bot "Uno" (system prompt de chat.php)
@@ -65,7 +72,7 @@ agencia-infouno-ia/                 (raíz = solo lo que se publica/opera)
 |---|---|---|
 | **WhatsApp helper** (`waLink`) | Construye links `wa.me` con mensaje codificado. Número en `window.INFOUNO`. | ✅ Implementado |
 | **Formulario contacto** | Captura nombre/empresa/interés/mensaje y abre WhatsApp con el resumen. | ✅ Implementado (solo `contacto.html`) |
-| **Calculadora ROI** | Sliders (horas WhatsApp/stock, costo/hora) → horas y ahorro/mes + ROI. CTA → WhatsApp. Costo auto fijo $90.000. | ✅ Implementado (solo `index.html`) |
+| **Calculadora ROI** | Sliders (horas WhatsApp/stock, costo/hora) → horas y ahorro/mes + ROI. CTA → WhatsApp. Costo auto fijo $90.000. | ✅ Implementado (solo `calculadora-roi.html`) |
 | **Bot "Uno"** | Modo **IA** (`chat.php` → OpenAI) o, como fallback, **guion scripteado**: rubro → nombre → diagnóstico → web → equipo (3 tramos) → WhatsApp → email (opcional) → cierre (agenda/WhatsApp). Persiste cada paso vía `lead.php`/`chat.php`. | ✅ Implementado (solo `index.html`) |
 | **Apertura proactiva del bot** | `setTimeout` a 5s; una vez por sesión vía `sessionStorage('botSeen')`. | ✅ Implementado (sin exit-intent) |
 | **Panel "Tweaks"** | Tema dark/light, color de acento, tipografía. Persiste en `localStorage`, integra `postMessage` con editor visual. | ✅ Implementado |
@@ -79,7 +86,7 @@ agencia-infouno-ia/                 (raíz = solo lo que se publica/opera)
 
 | Área | Objetivo documentado | Estado real | Brecha |
 |---|---|---|---|
-| **Frontend** | WordPress v6+ + Elementor (SSR, Core Web Vitals) | HTML estático servido tal cual | Migrar a WP o asumir estático como definitivo |
+| **Frontend** | WordPress v6+ + Elementor (SSR, Core Web Vitals) | HTML estático servido tal cual | Decidido (2026-12-12): WordPress descartado por el momento; el estático es el rumbo |
 | **Motor IA** | OpenAI GPT-4o, T=0.3, RAG | Agente conversacional vía `chat.php` (API compatible con OpenAI: OpenAI `gpt-4o-mini` o Gemini `gemini-2.5-flash` según `api_base`, T=0.3), con fallback al guion | ✅ Implementado (KB en archivo, sin RAG por ahora) |
 | **Persistencia** | MySQL `wp_infouno_leads` | MySQL `wp_infouno_leads` vía `lead.php`/`db_lead.php` (upsert por `session_id`, scoring/VIP, email) | ✅ Implementado (falta solo MySQL nativo de WP) |
 | **Orquestación** | Make / Node.js + webhooks HTTPS | Ninguna | Sin middleware |
@@ -135,8 +142,16 @@ agencia-infouno-ia/                 (raíz = solo lo que se publica/opera)
 - ✅ Landing dedicada de la **calculadora de ROI** (`calculadora-roi.html`): widget reutilizado (`initCalc` en `site.js`), copy propio orientado a ahorro/ROI, explicador, FAQ + `FAQPage`, en sitemap y enlazada desde el footer de todo el sitio.
 - Pendiente (Sprint 2+): FAQ en el home, imagen OG dedicada (1200×630), migración a silos `/soluciones/…` con redirects 301.
 
+**Fase 1.7 — Endurecimiento tras la auditoría del repo** ✅ implementada (2026-12-12)
+- ✅ Avisos de lead atómicos (sin duplicados) con reintento; "no tengo web" ya no suma como "tiene web".
+- ✅ Una sola llamada al LLM (`llm.php`); `infouno_save_lead` dividido en parte pura + guardado, con tests (`tests/LeadTest.php`).
+- ✅ IOI® calculado en el server a partir de las respuestas (`IOIEngine::fromAnswers`).
+- ✅ Sin scripts inline + `report-uri` de la CSP (sigue Report-Only), `?v=` en CSS/JS, partes comunes en `partials/`, URLs `/metodo-uno/` y `/metodo-dos/` con 301.
+- ✅ Cartera: bloqueo de login por email + IP; break-glass con 2FA obligatorio cuando hay dueños nombrados.
+- Pendiente: pasar la CSP a enforce tras mirar el log; Turnstile/Cloudflare para el tope global; cifras públicas. (El copy de WordPress de `ai-kb/kb_infouno.md` ya se reescribió.)
+
 **Fase 2 — Plataforma objetivo**
-- Migrar a WordPress + MySQL si el negocio lo justifica; mantener Core Web Vitals.
+- ~~Migrar a WordPress + MySQL~~ — descartado por el momento (2026-12-12); mantener el sitio estático y los Core Web Vitals.
 - ✅ Agenda integrada (agendador embebido). Pendiente opcional: orquestación (Make/n8n) si se quiere sync a CRM.
 - Incorporar capa cognitiva (OpenAI) con los guardrails de `guardrails.md` solo cuando el bot deje de ser scripteado.
 

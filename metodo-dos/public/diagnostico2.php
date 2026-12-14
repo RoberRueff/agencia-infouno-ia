@@ -51,10 +51,17 @@ try {
 
   // 1) IOI® determinístico (no depende del LLM).
   require_once __DIR__ . '/../src/Scoring/IOIEngine.php';
-  $result = IOIEngine::diagnose(infouno_dos_clean($d));
+  $input = IOIEngine::fromAnswers(is_array($d['answers'] ?? null) ? $d['answers'] : [], $d['hours_per_week'] ?? 0);
+  if ($input === null) {
+    http_response_code(400);
+    echo json_encode(['error' => 'Faltan respuestas o el formulario quedó desactualizado. Recargá la página y completalo de nuevo.']);
+    exit;
+  }
+  $result = IOIEngine::diagnose($input);
 
   // 2) Persistir el lead ANTES del LLM (no se pierde aunque el LLM falle).
   require_once __DIR__ . '/../../db_lead.php';
+  require_once __DIR__ . '/../../llm.php';
   $session = s($d['session_id'] ?? '', 64);
   if ($session === '') $session = 'metodo2-' . bin2hex(random_bytes(8));
 
@@ -81,6 +88,13 @@ try {
   // 3) Narrativo con el LLM (redacta sobre números YA calculados; no puntúa).
   $narrativo = infouno_dos_llm($cfg, $result, $d);
 
+  infouno_mail_report($cfg,
+    'Diagnóstico Método DOS® — ' . ($d['empresa'] ?? ''),
+    "Diagnóstico Método DOS® — Nivel 2 (IOI®)\n"
+    . 'Empresa: ' . ($d['empresa'] ?? '') . "\nContacto: " . ($d['contacto'] ?? '')
+    . "\nEmail: " . ($d['email'] ?? '') . "\nTeléfono: " . ($d['telefono'] ?? '')
+    . "\n\n" . $resumen . "\n\n" . ($narrativo ?? '(sin narrativo: el LLM no respondió)'));
+
   // 4) Responder (el motor manda; el LLM solo enriquece).
   echo json_encode([
     'ioi_final'       => $result['ioi_final'],
@@ -99,41 +113,8 @@ try {
 
 /* ===================================================================== */
 
-/**
- * Normaliza el input del motor IOI®: llega del navegador, así que se fuerza la forma
- * esperada y se acotan los rangos (el wizard usa puntos 0–4 y horas 0–80). Evita IOI fuera
- * de 0–100, costo de inacción inflado y excepciones que dejarían el lead sin guardar.
- * ponytail: el puntaje sigue viniendo del cliente; para blindarlo del todo, mandar las
- * respuestas (a2…d3) y calcular los puntos en el server.
- */
-function infouno_dos_clean(array $d): array {
-  $num = static function ($v, float $lo, float $hi): float {
-    return max($lo, min($hi, is_numeric($v) ? (float) $v : 0.0));
-  };
-  $entry = static function ($r) use ($num): array {
-    $r = is_array($r) ? $r : [];
-    $max = $num($r['max'] ?? 0, 0, 10);
-    return ['points' => $num($r['points'] ?? 0, 0, $max), 'max' => $max];
-  };
-  $phases = [];
-  foreach (['A', 'B', 'C', 'D'] as $k) {
-    $rows = is_array($d['phases'][$k] ?? null) ? $d['phases'][$k] : [];
-    $phases[$k] = array_map($entry, array_slice(array_values($rows), 0, 10));
-  }
-  $items = [];
-  foreach (array_slice(array_values(is_array($d['critical_items'] ?? null) ? $d['critical_items'] : []), 0, 20) as $i) {
-    if (!is_array($i)) continue;
-    $e = $entry(['points' => $i['score'] ?? 0, 'max' => $i['max'] ?? 0]);
-    $items[] = ['label' => is_string($i['label'] ?? null) ? mb_substr($i['label'], 0, 120, 'UTF-8') : '', 'score' => $e['points'], 'max' => $e['max']];
-  }
-  return ['phases' => $phases, 'hours_per_week' => $num($d['hours_per_week'] ?? 0, 0, 168), 'critical_items' => $items];
-}
-
 /** Pide al LLM el narrativo del veredicto sobre los números ya calculados. */
 function infouno_dos_llm(array $cfg, array $result, array $d): ?string {
-  if (empty($cfg['openai_key'])) return null;
-  $endpoint = !empty($cfg['api_base']) ? $cfg['api_base'] : 'https://api.openai.com/v1/chat/completions';
-
   $system = "Sos un consultor senior de Infouno, agencia argentina de estrategia digital y automatización para PyMEs.\n"
     . "Ya calculamos el diagnóstico Método DOS® (IOI®). NO recalcules ni cambies los números: redactás el análisis sobre ellos.\n"
     . "Devolvé un texto de máximo 250 palabras, tono directo y profesional, voseo argentino, sin tecnicismos, sin dar precios.\n"
@@ -147,33 +128,5 @@ function infouno_dos_llm(array $cfg, array $result, array $d): ?string {
     . "3 puntos críticos (mayor brecha): " . implode(', ', $result['puntos_criticos']) . "\n"
     . "Empresa: " . ($d['empresa'] ?? '') . " · Rubro: " . ($d['rubro'] ?? '');
 
-  $payload = json_encode([
-    'model'       => $cfg['openai_model'] ?? 'gpt-4o-mini',
-    'temperature' => 0.3,
-    'max_tokens'  => 4096,
-    'messages'    => [
-      ['role' => 'system', 'content' => $system],
-      ['role' => 'user',   'content' => $user],
-    ],
-  ]);
-
-  $ch = curl_init($endpoint);
-  curl_setopt_array($ch, [
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_POST           => true,
-    CURLOPT_HTTPHEADER     => ['Content-Type: application/json', 'Authorization: Bearer ' . $cfg['openai_key']],
-    CURLOPT_POSTFIELDS     => $payload,
-    CURLOPT_CONNECTTIMEOUT => 5,
-    CURLOPT_TIMEOUT        => 30,
-  ]);
-  $raw  = curl_exec($ch);
-  $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-  curl_close($ch);
-  if ($raw === false || $code !== 200) {
-    error_log('infouno metodo-dos LLM: code=' . $code);
-    return null;
-  }
-  $data = json_decode($raw, true);
-  $text = $data['choices'][0]['message']['content'] ?? '';
-  return (is_string($text) && trim($text) !== '') ? trim($text) : null;
+  return infouno_llm_text($cfg, $system, $user, ['max_tokens' => 4096, 'label' => 'metodo-dos']);
 }

@@ -57,6 +57,7 @@ foreach ($required as $f) {
 
 /* -------- 1) Persistir el lead PRIMERO (no se pierde aunque el LLM falle) ---- */
 require_once __DIR__ . '/../../db_lead.php';
+require_once __DIR__ . '/../../llm.php';
 
 $session = s($d['session_id'] ?? '', 64);
 if ($session === '') $session = 'metodo-' . bin2hex(random_bytes(8));
@@ -106,13 +107,21 @@ $systemPrompt = "Sos un consultor digital senior de Infouno, agencia argentina e
 
 $userContent = infouno_diag_user_message($d);
 
-$resp = infouno_diag_llm($cfg, $systemPrompt, $userContent);
-if ($resp === null || $resp === '') {
+// max_tokens holgado: gemini-2.5-flash es un modelo "thinking" y con poco margen devolvía el texto vacío o truncado.
+$resp = infouno_llm_text($cfg, $systemPrompt, $userContent, ['max_tokens' => 4096, 'label' => 'diagnostico']);
+if ($resp === null) {
   // El lead ya quedó guardado; avisamos del fallo del análisis.
   http_response_code(502);
   echo json_encode(['error' => 'No pudimos generar el diagnóstico ahora mismo, pero recibimos tus datos y el equipo de Infouno se va a comunicar con vos.']);
   exit;
 }
+
+infouno_mail_report($cfg,
+  'Diagnóstico Método UNO® — ' . ($d['empresa'] ?? ''),
+  "Diagnóstico Método UNO® — Nivel 1\n"
+  . 'Empresa: ' . ($d['empresa'] ?? '') . "\nContacto: " . ($d['contacto'] ?? '')
+  . "\nEmail: " . ($d['email'] ?? '') . "\nTeléfono: " . ($d['telefono'] ?? '')
+  . "\n\n" . $resp . "\n\n--- Respuestas del formulario ---\n" . $userContent);
 
 echo json_encode(['diagnostico' => $resp]);
 
@@ -158,49 +167,4 @@ function infouno_diag_user_message($d) {
     . "Definición de éxito en 12 meses: " . $str($d['exito'] ?? '') . "\n"
     . "Pregunta frecuente de sus clientes antes de comprar: " . $str($d['preguntaClientes'] ?? '') . "\n"
     . "Información adicional: "     . $str($d['infoExtra'] ?? '');
-}
-
-/**
- * Llama al LLM por la API Chat Completions compatible con OpenAI (mismo
- * api_base/key/model que chat.php). Devuelve el texto del diagnóstico o null.
- */
-function infouno_diag_llm($cfg, $system, $user) {
-  if (empty($cfg['openai_key'])) return null;
-  $endpoint = !empty($cfg['api_base']) ? $cfg['api_base'] : 'https://api.openai.com/v1/chat/completions';
-  $payload = json_encode([
-    'model'       => $cfg['openai_model'] ?? 'gpt-4o-mini',
-    'temperature' => 0.3,
-    // Holgado a propósito: gemini-2.5-flash es un modelo "thinking" y consume
-    // tokens razonando; con poco margen devolvía el diagnóstico vacío o truncado.
-    'max_tokens'  => 4096,
-    'messages'    => [
-      ['role' => 'system', 'content' => $system],
-      ['role' => 'user',   'content' => $user],
-    ],
-  ]);
-
-  $ch = curl_init($endpoint);
-  curl_setopt_array($ch, [
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_POST           => true,
-    CURLOPT_HTTPHEADER     => ['Content-Type: application/json', 'Authorization: Bearer ' . $cfg['openai_key']],
-    CURLOPT_POSTFIELDS     => $payload,
-    CURLOPT_CONNECTTIMEOUT => 5,
-    CURLOPT_TIMEOUT        => 30,
-  ]);
-  $raw  = curl_exec($ch);
-  $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-  $cerr = curl_error($ch);
-  curl_close($ch);
-  if ($raw === false || $code !== 200) {
-    error_log('infouno diag LLM: code=' . $code . ' curlerr=' . $cerr . ' body=' . substr((string) $raw, 0, 400));
-    return null;
-  }
-
-  $data = json_decode($raw, true);
-  $text = $data['choices'][0]['message']['content'] ?? '';
-  if (trim((string) $text) === '') {
-    error_log('infouno diag LLM: 200 pero content vacío. finish=' . ($data['choices'][0]['finish_reason'] ?? '?') . ' body=' . substr((string) $raw, 0, 400));
-  }
-  return is_string($text) ? trim($text) : null;
 }

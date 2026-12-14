@@ -126,5 +126,21 @@ check('diagnose: 3 puntos críticos', 3, count($out['puntos_criticos']));
 check('diagnose: peor fase primero (D)', 'D', $out['puntos_criticos'][0]);
 check('diagnose: fases normalizadas', ['A' => 88, 'B' => 75, 'C' => 90, 'D' => 60], $out['fases']);
 
+// --- fromAnswers (el puntaje lo resuelve el server, no el navegador) ---
+$resp = ['a2' => 4, 'a3' => 4, 'b1' => 4, 'b2' => 4, 'b3' => 4, 'c1' => 4, 'c2' => 4, 'c3' => 4, 'd1' => 4, 'd2' => 4, 'd3' => 4];
+$in = IOIEngine::fromAnswers($resp, 10);
+check('fromAnswers: devuelve input', true, $in !== null);
+check('fromAnswers: 4 fases con sus preguntas', [2, 3, 3, 3], array_map('count', array_values($in['phases'])));
+check('fromAnswers: 8 ítems críticos (sin fase D)', 8, count($in['critical_items']));
+check('fromAnswers: IOI máximo = 100', 100, IOIEngine::diagnose($in)['ioi_final']);
+$resp0 = array_merge($resp, ['a2' => '0', 'a3' => '0', 'b1' => '1', 'b2' => '1', 'b3' => '1', 'c1' => '0', 'c2' => '0', 'c3' => '0', 'd1' => '0', 'd2' => '1', 'd3' => '0']);
+check('fromAnswers: acepta strings numéricos', true, IOIEngine::fromAnswers($resp0, '5') !== null);
+check('fromAnswers: falta una pregunta => null', null, IOIEngine::fromAnswers(array_diff_key($resp, ['d3' => 1]), 10));
+check('fromAnswers: opción inexistente (a3=3) => null', null, IOIEngine::fromAnswers(array_merge($resp, ['a3' => 3]), 10));
+check('fromAnswers: puntaje inventado (99) => null', null, IOIEngine::fromAnswers(array_merge($resp, ['b1' => 99]), 10));
+check('fromAnswers: decimal (2.5) => null', null, IOIEngine::fromAnswers(array_merge($resp, ['b1' => 2.5]), 10));
+check('fromAnswers: horas acotadas a 168', 168.0, IOIEngine::fromAnswers($resp, 99999)['hours_per_week']);
+check('fromAnswers: horas negativas => 0', 0.0, IOIEngine::fromAnswers($resp, -5)['hours_per_week']);
+
 echo "\n$tests corridos, $failures fallos\n";
 exit($failures === 0 ? 0 : 1);
