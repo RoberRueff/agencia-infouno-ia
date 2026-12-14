@@ -12,3 +12,6 @@ sin-publicar/
 # Sistema
 .DS_Store
 .thumbnail
+
+subir-donweb/
+.ultimo-deploy
