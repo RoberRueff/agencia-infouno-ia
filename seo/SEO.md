@@ -209,8 +209,8 @@ Ya implementado en esta etapa (ver [dashboard-reporting.md](dashboard-reporting.
 - [ ] Verificar GSC + enviar sitemap; conectar GA4/GSC (desbloquea todo lo demás).
 - [ ] `BreadcrumbList` schema en las 8 páginas (mejora SERP, esfuerzo mínimo).
 - [ ] `Organization` con `sameAs` en la home; `ContactPage` en contacto.
-- [ ] Imagen **OG 1200×630** dedicada (hoy se usa el logo).
-- [ ] FAQ visible + `FAQPage` en la **home**.
+- [x] Imagen **OG 1200×630** dedicada (`assets/og.png`).
+- [x] FAQ visible + `FAQPage` en la **home**.
 - [ ] Resolver el mensaje "WordPress" (alinear copy a lo real).
 
 **Ola 2 — Profundidad y prueba social (semanas):**

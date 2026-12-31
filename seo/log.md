@@ -69,12 +69,15 @@ Registro de lo implementado y lo pendiente. Espejo operativo de la Fase 1.5/1.6 
 - **`contacto.html`** pasa al mismo diseño (header/footer de la home). `<head>` SEO sin cambios; H1 igual en contenido. El footer de contacto enlaza `nosotros.html` y `calculadora-roi.html`.
 - **`nosotros.html`** pasa al mismo diseño (mismo contenido y H1). **Método UNO/DOS:** solo cambia paleta (navy + naranja) y fuente (Inter) en sus estilos inline; wizard, header con progreso y `<head>` sin cambios. Los acentos llevan `!important` porque el panel Tweaks de `site.js` los pisa en línea. Además se corrige un desborde horizontal en celular que ya existía (glows + header del wizard).
 
+## 2026-12-31 — FAQ en el home e imagen OG
+
+- **`index.html`:** 4 preguntas visibles antes del CTA final + `FAQPage` en el JSON-LD (distintas de las de los pilares).
+- **Todas las páginas:** `og:image`/`twitter:image` pasan a `assets/og.png` (1200×630), `twitter:card` `summary_large_image`.
+
 ## ⏳ Pendiente
 
 | Prioridad | Tarea | Tipo |
 |---|---|---|
-| Media | FAQ en el home (`index.html`) con contenido distinto (no duplicar) | Código |
-| Media | Imagen OG dedicada 1200×630 (hoy se usa `logo.png`) | Diseño |
 | Baja | Migración a silos `/soluciones/…`, `/casos-exito/…` + redirects 301 | Depende de WordPress |
 | Baja | Expandir cuerpo de cada pilar con más contenido keyword-driven | Contenido |
 | Continuo | SEO off-page: directorios AR, cámaras pyme, guest posts | Marketing |

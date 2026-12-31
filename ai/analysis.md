@@ -140,7 +140,7 @@ agencia-infouno-ia/                 (raíz = solo lo que se publica/opera)
 - ✅ Interlinking bidireccional entre los dos pilares (refuerza el silo SEO) vía CTA al pie de cada FAQ.
 - ✅ FAQ alineado a la narrativa de marca (Anthropic/Claude) y al guardrail G2 (sin precios).
 - ✅ Landing dedicada de la **calculadora de ROI** (`calculadora-roi.html`): widget reutilizado (`initCalc` en `site.js`), copy propio orientado a ahorro/ROI, explicador, FAQ + `FAQPage`, en sitemap y enlazada desde el footer de todo el sitio.
-- Pendiente (Sprint 2+): FAQ en el home, imagen OG dedicada (1200×630), migración a silos `/soluciones/…` con redirects 301.
+- Pendiente (Sprint 2+): migración a silos `/soluciones/…` con redirects 301.
 
 **Fase 1.7 — Endurecimiento tras la auditoría del repo** ✅ implementada (2026-12-12)
 - ✅ Avisos de lead atómicos (sin duplicados) con reintento; "no tengo web" ya no suma como "tiene web".

@@ -94,6 +94,8 @@ Detalle completo del mapa de archivos en `ai/context-loader.md` (Paso 3).
 
 ## Deploy
 
+**Después de CADA modificación, correr `php scripts/preparar-subida.php`**: deja en `subir-donweb/` (ignorada por git) todo lo que hay que subir a producción, con sus rutas y un `LEEME.txt` (archivos, qué borrar en el server, SQL/config manual). Es acumulativa desde el último deploy (`.ultimo-deploy`); al subir, `php scripts/preparar-subida.php --listo`.
+
 Manual a DonWeb/cPanel, sin CI. Procedimiento en `ai/deploy-checklist.md`; para armar la lista de archivos de un deploy usar la skill `preparar-deploy`. Ojo: `.htaccess` cachea CSS/JS 1 día, así que un `.css`/`.js` editado se versiona en sus `<link>`/`<script>`: correr `php scripts/sync-site.php` antes de subir.
 
 ## Git
