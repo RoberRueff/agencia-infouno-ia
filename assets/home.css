@@ -272,3 +272,4 @@ div.svc:hover{transform:none;border-color:var(--border);box-shadow:none} /* tarj
 .tech .checks li b{color:#fff}
 .tech .checks li svg{color:var(--orange);margin-bottom:0}
 .tech h2,.tech p{max-width:none}
+@media(min-width:900px){#faq .svcs{grid-template-columns:1fr 1fr}}
